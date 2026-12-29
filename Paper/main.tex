@@ -1,0 +1,137 @@
+\input{gridpage}
+\pgtitle{有限反例}{一条足以排除旧猜想的纸带}
+Martin 与 O'Bryant 在文献 [1] 的猜想 4.1 中提出
+\[
+ \Delta(p)=\max\left\{2p-1,\frac{\pi}{4}p^2\right\}.
+\]
+代入 $p=1/2$，猜想给出的值是 $\pi/16\approx0.19634954$。只要找到一条涂黑一半且最高分严格比它小的纸带，就能排除这个取值。
+
+\res{定理 1}存在由等长小格组成的黑白纸带 $A$，使得
+\[
+ |A|=\frac12,\qquad M(A)=\frac{820}{4178}=\frac{410}{2089}<\frac{\pi}{16}.
+\]
+
+\lead{构造}取 $n=4178$。下表从左到右、从上到下读，忽略空白。每个十六进制字符写成四位二进制，高位在前。例如 $\mathtt{D}=1101$ 表示黑、黑、白、黑。最后两个零只是补位，删去后得到整条纸带。
+\par\begingroup\fontsize{9.9}{12.25}\selectfont\color{dark}
+\input{row}
+\endgroup
+
+\lead{证明}表中恰有 $2089$ 个 $1$。按式 (1) 求所有 $D_k$，最大值是 $820$，其中 $D_{1814}=820$。下面是完整的计算规则。令 \texttt{H} 为表中的字符串，换行和空格均可保留。
+\par\begingroup\fontsize{10.2}{13.1}\selectfont\color{graphblue}
+\begin{verbatim}
+bits = ''.join(format(int(c, 16), '04b') for c in ''.join(H.split()))
+a = [i for i, b in enumerate(bits[:4178]) if b == '1']
+D = [0] * 8357
+for i in a:
+    for j in a:
+        D[i + j + 1] += 1
+assert len(a) == 2089 and max(D) == D[1814] == 820
+\end{verbatim}
+\endgroup
+因此 $c=1814/(2\cdot4178)=907/4178$ 是一个最佳折点。又 $16\cdot410/2089<3.1415<\pi$，于是猜想在 $p=1/2$ 处不成立。\done
+
+\mininote{计算只涉及整数。Lean 在 \tagcode{explicit\_strip} 中验证了这张表的总长度、全局最高分和一个达到最高分的折点。表的搜索过程不参与证明。}
+\eop
+
+\pgtitle{构造与误差}{如何把灰色格子换成黑白条纹}
+允许第 $i$ 格取深度 $0\le a_i\le1$，得到阶梯函数 $f$，纸带外仍取零。把式 (1) 中的得分换成 $\int_{\R} f(x)f(t-x)\,\md x$，原来的推导逐字适用，每对格子的交长只需乘上 $a_i a_j$。令
+\[
+ p=\frac1n\sum_i a_i,\qquad B=\frac1n\max_k D_k,\qquad
+ D_k=\sum_{i+j+1=k}a_i a_j .
+\]
+\res{定理 2}对任意这样的阶梯函数，都有 $\Delta(p)\le B$。
+
+\lead{为什么要证明这一步}若一整格的深度是 $1/2$，它与自身完全对齐时的加权贡献为格长的 $1/4$。如果只把左半格涂黑，绕左半格的中点折叠，贡献却是格长的 $1/2$。我们要同时控制所有折点。
+
+\minor{第一步　控制一排条纹在任意区间里的长度}
+将长度为 $\ell$ 的区间 $I$ 等分为 $N$ 段，周期 $q=\ell/N$。每段只把前 $a$ 的比例涂黑，黑色并集记作 $E$。对任意区间 $J$，
+\[
+ |E\cap J|\le a\,|I\cap J|+2q. \tag{2}
+\]
+因为 $I\cap J$ 内的完整周期都恰好按比例涂黑，最多有首尾两个周期被截断。
+\begin{center}
+\begin{tikzpicture}[x=.99cm,y=.59cm,font=\small]
+\fill[sand] (2.52,-.23) rectangle (10.27,1.68);
+\foreach \i in {0,...,12}{
+  \fill[dark] (\i,.58) rectangle ++(.42,.61);
+  \draw[wire] (\i,.58) rectangle ++(1,.61);
+}
+\draw[accent,line width=.8pt,|-|] (2.52,.14)--(10.27,.14) node[below,midway] {$I\cap J$};
+\draw[sea,line width=.7pt,|-|] (0,1.57)--(1,1.57) node[above,midway] {$q$};
+\end{tikzpicture}
+\end{center}
+
+\minor{第二步　让两排条纹的周期相差足够大}
+把原来的 $n$ 格各细分 $r$ 份，得到 $L=nr$ 个等长小格，$\ell=1/L$，深度沿用原格。第 $j$ 个小格取 $K^j$ 个周期，$j=1,\ldots,L$，$K\ge2$ 为整数。总黑长恰好为 $p$。
+
+取两个不同小格 $I,H$，深度为 $a,b$，周期数为 $N,P$。交换两格不改变交长，可设 $N\ge KP$ 且 $P\ge K$。把 $H$ 中的 $P$ 根黑条逐根反射，对每根用式 (2)，再对 $H$ 的条纹和区间 $t-I$ 用一次式 (2)。记两格黑色部分为 $E,F$，则
+\[
+\begin{aligned}
+ |E\cap(t-F)|&\le a\,|I\cap(t-F)|+2P\ell/N\\
+ &\le ab\,|I\cap(t-H)|+2a\ell/P+2P\ell/N\\
+ &\le ab\,|I\cap(t-H)|+4\ell/K .
+\end{aligned}
+\]
+
+\lead{第三步　单独处理小格与自身相遇}只有包含折点 $t/2$ 的小格可能与自身的镜像有正长交集，故这类贡献合计至多为 $\ell$。其余至多 $L^2$ 个有序对逐一相加。细分不改变灰色函数，所以所得纸带 $A$ 满足
+\[
+ \Delta(p)\le M(A)\le B+\frac{1}{L}+\frac{4L}{K}.
+\]
+先固定 $L$ 让 $K$ 任意大，再让 $r$ 任意大，即得 $\Delta(p)\le B$。\done
+\eop
+
+\pgtitle{数值证据与结论}{十六个数就能做出的反例}
+定理 2 把找涂法变成了选数字。取整数 $0\le u_i\le d$，令 $a_i=u_i/d$。只要 $2\sum_i u_i=nd$，灰色纸带的平均深度就是 $1/2$。现在取 $n=16,\ d=50$，下图每根柱上标的是 $u_i$。
+\begin{center}
+\begin{tikzpicture}[x=.862cm,y=.0505cm,font=\small]
+\fill[fog] (0,0) rectangle (16,50);
+\foreach \i/\v in {0/43,1/29,2/39,3/41,4/45,5/22,6/0,7/27,8/0,9/43,10/30,11/3,12/5,13/11,14/14,15/48}{
+ \fill[sea] (\i+.12,0) rectangle (\i+.88,\v);
+ \node[above,inner sep=1.8pt,text=dark] at (\i+.50,\v) {\v};
+ \node[below,text=graytext] at (\i+.50,0) {\footnotesize\i};
+}
+\draw[graytext] (0,0)--(16,0);
+\draw[accent,dashed] (0,25)--(16,25) node[right,text=accent] {$1/2$};
+\node[left,text=graytext] at (0,50) {$1$};
+\node[left,text=graytext] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+\figcap{3}{各柱的实际高度是标注数字除以 $50$，数字总和为 $400$。下方为格子编号。}
+
+\lead{如何手算}写 $C_k=\sum_{i+j+1=k}u_i u_j$。例如 $k=14$ 时，按对称性把非零项合并，可得
+\[
+ C_{14}=2(43\cdot11+29\cdot5+39\cdot3+41\cdot30+45\cdot43)=7800.
+\]
+逐项相乘相加，按 $k=1,\ldots,31$ 排列的全部系数如下。
+\[
+\begin{array}{rrrrrrrr}
+1849&2494&4195&5788&7769&7700&6467&7728\\
+5395&7784&7772&7782&7658&\emphcol{7800}&7799&7798\\
+7682&7722&7691&7786&3864&1366&3847&1894\\
+5059&3074&549&788&1252&1344&2304&
+\end{array}
+\]
+定理 2 给出 $\Delta(1/2)\le 7800/(16\cdot50^2)=39/200<\pi/16$。这条证明只要核对 $31$ 个整数。即便完全跳过第 3 页的大表，结论仍然成立。
+
+如果想在取极限前就得到严格的反例，可取 $r=125$，于是 $L=2000$。再取 $K=16\,000\,000$，上页的两项误差各为 $0.0005$，所得黑白纸带的最高分至多为 $0.196<\pi/16$。这个构造的黑条数量很大，第 3 页的例子则可以逐格列出。
+
+\minor{更细的网格}
+随文数据给出了 $2512$ 个整数，分母 $d=2^{22}$。整数表通过 Lean 核验，满足 $2\sum_i u_i=2512d$ 且 $\max_k C_k=8456579750772260$。于是
+\[
+ \boxed{\displaystyle
+ \Delta(1/2)\le \frac{2114144937693065}{11047892835893248}<0.191362.}
+\]
+取下确界消去了条纹误差。我们没有断言某条纸带恰好达到这个分数。
+
+\ifdefined\classmode
+\lead{结论}两种构造都能排除 $\pi/16$，精确的 $\Delta(1/2)$ 仍待确定。
+\lead{参考文献}
+\else
+\lead{还差什么}排除一个猜值后，仍要对所有可测集合找到足够强的下界。附录 B 给出误差可控的有限计算，附录 C 回答文献 [1] 同节提出的斜率问题。
+\fi
+
+\mininote{[1]\enspace G. Martin, K. O'Bryant. \href{https://arxiv.org/pdf/math/0410004\#page=33}{\textit{The Symmetric Subset Problem in Continuous Ramsey Theory}}. Experiment. Math. 16 (2007), 145–165，见 §4.1。}
+\mininote{[2]\enspace M. Matolcsi, C. Vinuesa. \href{https://arxiv.org/pdf/0907.1379}{\textit{Improved bounds on the supremum of autoconvolutions}}. arXiv:0907.1379，见 §4。}
+\ifdefined\classmode
+\fi
+\eop

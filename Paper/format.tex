@@ -1,0 +1,71 @@
+% !TeX program = xelatex
+% Built with XeLaTeX. Font fallbacks allow TeX Live and Windows.
+\documentclass[UTF8,11pt,a4paper,scheme=plain,fontset=none]{ctexart}
+\usepackage[a4paper,left=23.5mm,right=23.5mm,top=24mm,bottom=23.5mm,
+headheight=23pt,headsep=7.0mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,tabularx,array,tikz,fancyhdr}
+\usepackage{unicode-math}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\usetikzlibrary{arrows.meta,calc,patterns}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
+\setmathfont{TeX Gyre Pagella Math}
+\IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Scale=0.96]}{\setmonofont{Latin Modern Mono}}
+\IfFontExistsTF{SimSun}{
+  \setCJKmainfont[BoldFont={Microsoft YaHei Bold},ItalicFont={KaiTi}]{SimSun}
+  \setCJKsansfont[BoldFont={Microsoft YaHei Bold}]{Microsoft YaHei}
+  \setCJKmonofont{SimSun}
+}{
+  \setCJKmainfont[BoldFont=FandolSong-Bold,ItalicFont=FandolKai-Regular]{FandolSong-Regular}
+  \setCJKsansfont[BoldFont=FandolHei-Bold]{FandolHei-Regular}
+  \setCJKmonofont{FandolFang-Regular}
+}
+\definecolor{ink}{HTML}{19293A}
+\definecolor{dark}{HTML}{101E2F}
+\definecolor{sea}{HTML}{006960}
+\definecolor{accent}{HTML}{B54020}
+\definecolor{graytext}{HTML}{485E70}
+\definecolor{wire}{HTML}{ACBFC5}
+\definecolor{fog}{HTML}{EBF3F2}
+\definecolor{sand}{HTML}{FAE9DD}
+\definecolor{graphblue}{HTML}{234D7E}
+\hypersetup{pdftitle={涂黑一半的纸带能对折出多长的重合部分},
+  pdfauthor={ZLsq},pdfsubject={测度与对称子集},pdfdisplaydoctitle=true,
+  colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\md}{\mathrm d}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\bmhead}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\secname}{测度与对称}
+\newcommand{\pgtitle}[2]{\renewcommand{\secname}{#1}\pdfbookmark[1]{#2}{sec\thepage}%
+{\par\noindent\sffamily\bfseries\fontsize{18}{24}\selectfont\color{dark}#2\par}\vspace{3pt}}
+\newcommand{\minor}[1]{\par\addvspace{7pt}{\noindent\sffamily\bfseries\fontsize{12.3}{17}\selectfont\color{sea}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{\par\noindent{\sffamily\bfseries\color{sea}#1}\enspace\ignorespaces}
+\newcommand{\res}[1]{\par\noindent{\sffamily\bfseries\color{accent}#1}\enspace\ignorespaces}
+\newcommand{\emphcol}[1]{{\color{accent}#1}}
+\newcommand{\tagcode}[1]{{\normalfont\small\ttfamily\color{graphblue}#1}}
+\newcommand{\done}{\unskip\nobreak\hfill\hbox{\color{sea}\qedsymbol}}
+\newcommand{\figcap}[2]{\par\noindent{\small\color{graytext}\sffamily\textbf{图 #1}\enspace #2\par}}
+\newcommand{\eop}{\par\typeout{CONTENT P\thepage\space\the\pagetotal\space OF \the\pagegoal}\newpage}
+\newcommand{\mininote}[1]{\par\noindent{\fontsize{9.4}{14.2}\selectfont\color{graytext}#1\par}}
+\newcommand{\beginpaper}{\begin{document}\color{ink}\fontsize{11.35}{18.2}\selectfont
+  \setlength{\abovedisplayskip}{5pt plus 1pt}
+  \setlength{\belowdisplayskip}{5pt plus 1pt}
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}
+  \setlength{\belowdisplayshortskip}{4pt plus 1pt}
+  \setlength{\jot}{3pt}}
+\newcommand{\reportname}{对折与对称子集}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}ZLsq\enspace\textperiodcentered\enspace 测度与积分}
+\fancyhead[R]{\small\sffamily\color{graytext}\secname}
+\fancyfoot[L]{\small\sffamily\color{graytext}\reportname}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{wire}\leaders\hrule height 0.45pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\tm}{\text{−}}
+\newcolumntype{P}{>{\raggedright\arraybackslash}X}

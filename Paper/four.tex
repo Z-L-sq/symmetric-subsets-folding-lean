@@ -1,0 +1,138 @@
+\providecommand{\chapterfour}{附录 A}
+% A complete proof for the restricted four-interval problem.
+\pgtitle{\chapterfour　至多四段}{四段纸带的精确最优值}
+\res{定理 A}在 $|A|=1/2$ 且 $A$ 至多由四个区间组成的条件下，$M(A)$ 的最小值是 $2/9$。允许端点相接、区间退化为空集，也允许改变任何零测集上的颜色。
+
+图 2 的涂法已经给出上界。将所有长度同时放大 $18$ 倍，只需证明长度为 $18$ 的纸带上，四个黑区间的总长为 $9$，总有一次对折使得分至少为 $4$。以下用反证法，假设所有得分都严格小于 $4$。
+
+\minor{A.1　把区间相遇的条件写成不等式}
+把相交的黑段合并，不足四段就在最右端补长度为零的空段。从左到右记四段为 $A,B,C,D$，长度为 $a,b,c,d$，三个内部空隙为 $x,y,z$。外部留白可以为正，所以 $x+y+z\le9$。
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.63cm,font=\small]
+ \draw[wire] (0,0) rectangle (18,.91);
+ \foreach \l/\w/\s/\n in {.55/3.45/A/a,6/1.8/B/b,10.5/1.85/C/c,15.22/1.9/D/d}{
+  \fill[dark] (\l,0) rectangle ++(\w,.91);
+  \node[text=white] at (\l+\w/2,.455) {$\s$};
+  \node[above,text=graytext] at (\l+\w/2,.91) {$\n$};
+ }
+ \foreach \l/\r/\n in {4/6/x,7.8/10.5/y,12.35/15.22/z}{
+  \draw[accent,|-|] (\l,-.31)--(\r,-.31) node[midway,below] {$\n$};
+ }
+\end{tikzpicture}
+\end{center}
+设 $X=(l_X,r_X)$、$Y=(l_Y,r_Y)$，长度记为 $w_X,w_Y$。要让 $X$ 与 $t-Y$ 的重合长度至少为 $v>0$，先要求 $v\le\min(w_X,w_Y)$。在此前提下，恰好需要
+\[
+ t\in J_{XY}(v):=[\,l_X+l_Y+v,\ r_X+r_Y-v\,]. \tag{A1}
+\]
+事实上，交长至少为 $v$ 等价于
+$\max(l_X,t-r_Y)+v\le\min(r_X,t-l_Y)$。展开这四条不等式，就得到长度条件和式 (A1)。
+
+\lead{两种计数方式}若 $X\ne Y$，出现 $XY$ 时还会出现 $YX$，总贡献至少为 $2v$。若 $X=Y$，只计一次，贡献至少为 $v$。固定 $t$ 后，每个点 $u$ 所在的黑区间和 $t-u$ 所在的黑区间都唯一。因此不同的有序对贡献的长度可相加，即使它们共用一个区间。
+
+\lead{不能同时相遇}若两个不同的无序配对各自保证的贡献相加已达 $4$，则它们给出的两个闭区间 $J$ 必须不相交。比较两个区间的左右端点，就会得到一个严格不等式，或它的另一个方向。后面所有的限制都来自这一点。
+
+\minor{A.2　必有且只有一段很长}
+任一段单独绕自己的中点对折可贡献它的全长，故四段都短于 $4$。若有两段长度均至少为 $2$，让两段中点互为镜像即可贡献至少 $4$。于是最多一段长达 $2$。又因总长是 $9$，必有一段长于 $3$，记其长度为 $L$。其余三段各短于 $2$，任两段的长度之和都大于 $9-4-2=3$，故各长于 $1$。
+
+把三个短段按从左到右的顺序写作 $2-u,2-v,2-w$。于是
+\[
+ u,v,w>0,\qquad s:=u+v+w<1,\qquad L=3+s .
+\]
+翻转整条纸带不会改变最高分。只需考虑长段位于第一位或第二位。
+\eop
+
+\pgtitle{\chapterfour　空隙的限制}{三条空隙要满足哪些条件}
+\lead{长段与短段相邻}若两段长度为 $L,e$，空隙为 $g$，则
+\[
+ g>L+e-4>1. \tag{A2}
+\]
+只看长段在左的情形，平移后两段是 $X=(0,L)$ 和 $Y=(L+g,L+g+e)$。比较 $J_{XX}(4-2e)$ 与 $J_{XY}(e)$，前者须严格在左，故 $2L-(4-2e)<L+g+e$。又 $e$ 为某个 $2-u,2-v,2-w$，所以 $L+e-4>1$。
+
+\lead{两短段相邻}若短段 $X,Y$ 之间的空隙为 $g$，长段记作 $Z$，比较 $J_{XZ}(1)$ 与 $J_{YZ}(1)$。前者须严格在左，得到
+\[
+ r_X+r_Z-1<l_Y+l_Z+1,\qquad g>L-2=1+s . \tag{A3}
+\]
+
+\lead{两对不同的区间}比较 $J_{AD}(1)$ 与 $J_{BC}(1)$。若前者在左，则 $r_A+r_D-1<l_B+l_C+1$，即 $x-z>c+d-2$。另一方向同理。总有
+\[
+ \mathrm{P}\qquad x>z+c+d-2\quad\text{或}\quad z>x+a+b-2 .\tag{A4}
+\]
+
+\lead{三段之间的比较}取从左到右的 $X,Y,Z$，两空隙为 $g=l_Y-r_X$ 和 $h=l_Z-r_Y$。当
+$0<m\le\min(w_X,w_Z)$ 且 $0<4-2m\le w_Y$ 时，两个闭区间
+\[
+ J_{XZ}(m),\qquad J_{YY}(4-2m)
+\]
+分别保证至少 $2m$ 和 $4-2m$ 的得分，故不相交。若前者在左，则
+$r_X+r_Z-m<2l_Y+4-2m$。代入 $r_X=l_Y-g$ 与 $r_Z=l_Y+w_Y+h+w_Z$，可得下式第一支。第二支把左右调换即可。
+\[
+ \begin{aligned}
+ g-h&> w_Z+w_Y+\emphcol{m}-4\qquad\text{或}\\
+ h-g&> w_X+w_Y+\emphcol{m}-4 .
+ \end{aligned}\tag{A5}
+\]
+\minor{如何选参数}
+下一页把 (A5) 各用几次。表内 $ABC$ 表示依次取 $X=A,Y=B,Z=C$。对 $ABD$，第二个空隙为 $y+c+z$，因为它还跨过了 $C$。
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lccccl@{}}
+\toprule
+长段位置 & 代号 & 三段 & $m$ & $4-2m$ & 检查条件所用的事实\\
+\midrule
+$A$ & $Q$ & $ABC$ & $c$ & $4-2c$ & $b+c>3,\ c>1$\\
+$A$ & $R$ & $BCD$ & $3-c$ & $2c-2$ & $b+c,c+d>3,\ c<2$\\
+$A$ & $T$ & $ABD$ & $d$ & $4-2d$ & $b+d>3,\ d>1$\\
+$B$ & $Q$ & $ABC$ & $1$ & $2$ & $a,c>1,\ b>3$\\
+$B$ & $R$ & $BCD$ & $d$ & $4-2d$ & $c+d>3,\ d>1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\eop
+
+\pgtitle{\chapterfour　排除两种位置}{两种位置都会使白色总长超过九}
+两种情形中，$c=2-v,\ d=2-w$，而 $a+b=5+v+w$。条件 $P$ 因而总是
+\[
+ P_+\colon x>z+2-v-w\qquad\text{或}\qquad P_-\colon z>x+3+v+w.
+\]
+记 $S=x+y+z$。下列每个分支只需将严格不等式代入 $S$。
+
+\minor{情形一　长段在第一位}
+此时 $a=3+s,\ b=2-u$。由 (A2)、(A3)，$x>1,\ y,z>1+s$。按表代入 (A5) 后得到
+\[
+\begin{array}{clcl}
+ Q & x>y+2-u-2v &\text{或}& y>x+3+w,\\
+ R & y>z+1-w &\text{或}& z>y+1-u,\\
+ T & x>y+z+4-s-w &\text{或}& y+z>x+1+2v .
+\end{array}
+\]
+\lead{若 $P_-$ 成立}则 $z>x+3$。若 $Q$ 取右支，则 $y>x+3$，所以 $S>3x+6>9$。若 $Q$ 取左支，便有 $x>y+2-2s>3-s$，故 $S>2(3-s)+1+s+3=10-s>9$。
+
+\lead{若 $P_+$ 成立}则 $x>z+2-v-w>3$。此时 $Q$ 取右支立即给出 $y>6$，不可能。于是 $Q$ 取左支。将它和 $P_+$ 相加，得
+\[
+ 2x>y+z+4-s-2v. \tag{A6}
+\]
+若 $T$ 取右支，则 (A6) 给出 $x>5-s$，故 $S>2x+1>11-2s>9$。若 $T$ 取左支，由 $R$ 得 $|y-z|>1-s$，又 $y,z>1+s$，所以 $y+z>3+s$。现在
+\[
+ S>2(y+z)+4-s-w>10+s-w>9 .
+\]
+
+\minor{情形二　长段在第二位}
+此时 $a=2-u,\ b=3+s$，且 $x,y>1,\ z>1+s$。同理得到
+\[
+\begin{array}{clcl}
+ Q & x>y+2+u+w &\text{或}& y>x+2+v+w,\\
+ R & y>z+2-v-2w &\text{或}& z>y+3+u .
+\end{array}
+\]
+
+\lead{若 $P_-$ 成立}则 $z>x+3>4$。若 $R$ 取左支，因 $2-v-2w>0$，有 $y>z>4$，从而 $S>9$。若 $R$ 取右支，结合 $P_-$ 有 $z>\max(x,y)+3$，而 $Q$ 保证 $\max(x,y)>3$。故 $z>6$，且 $x+y>4$，仍有 $S>9$。
+
+\lead{若 $P_+$ 成立}则 $x>3$。若 $Q$ 取右支，$y>5$，故 $S>9$。若 $R$ 取右支，$z>4$ 且 $x>z+1>5$，也有 $S>9$。余下 $Q,R$ 都取左支，此时
+\[
+ y>z+2-v-2w>3+u-w,\qquad x>y+2+u+w>5+2u.
+\]
+相加得 $S>9+4u+v>9$。两种情形都与 $S\le9$ 矛盾。缩回原长，必有一次得分至少为 $4/18=2/9$，而图 2 中的纸带达到等号。\done
+\ifdefined\fourpaper
+\mininote{[1]\enspace G. Martin, K. O'Bryant. \href{https://arxiv.org/pdf/math/0410004}{\textit{The Symmetric Subset Problem in Continuous Ramsey Theory}}. Experiment. Math. 16 (2007), 145–165。本文增加了至多四段的限制。}
+\fi
+\eop

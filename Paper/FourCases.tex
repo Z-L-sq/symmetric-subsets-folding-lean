@@ -1,0 +1,54 @@
+\input{format}
+\hypersetup{pdftitle={黑色至多分成四段时，纸带对折能重合多长}}
+\renewcommand{\reportname}{四段纸带的精确最优值}
+\newcommand{\chapterfour}{区间比较}
+\def\fourpaper{1}
+\beginpaper
+\renewcommand{\secname}{对称子集与区间长度}
+\pdfbookmark[1]{四段纸带的极值问题}{start}
+{\sffamily\bfseries\color{dark}\fontsize{22}{29}\selectfont 只涂四段，纸带对折能重合多长？\par}
+{\color{sea}\fontsize{12}{17}\selectfont 对称子集问题的一个精确解\par}
+\vspace{3pt}
+\lead{摘要}在单位纸带上涂黑总长为 $1/2$ 的至多四个区间。本文证明，总有一个折点，使展开后互相重合的黑色部分总长至少为 $2/9$。一条只需 $18$ 格的纸带达到等号。证明只用区间交长、有限分割和不等式，允许任意实数端点。
+
+\minor{一　先把对折说清楚}
+Martin 和 O'Bryant [1] 研究给定长度的可测集中能找到多大的对称子集。我们在他们的问题中限制黑色的段数。设黑色部分为 $A\subset[0,1]$，折点为 $c$，记 $t=2c$。点 $x$ 对折后遇到 $t-x$。记
+\[
+ C_t=A\cap(t-A),\qquad G_A(t)=|C_t|,\qquad M(A)=\sup_{0\le t\le2}G_A(t).
+\]
+这里 $|\,\cdot\,|$ 表示长度。如果 $x\in C_t$，则 $x,t-x\in A$，因此 $t-x\in C_t$。反过来，$A$ 中任何关于 $c$ 对称的子集都包含在 $C_t$ 内。故 $G_A(t)$ 正是以 $c$ 为中心能取得的最大对称子集的长度。它把展开后左右两侧都算在内。
+\begin{center}
+\begin{tikzpicture}[x=10.8cm,y=.62cm,font=\small]
+\foreach \y/\a/\b/\s in {1.5/0/.5/{$c=1/4$},0/.5/1/{$c=1/2$}}{
+ \draw[wire] (0,\y) rectangle (1,\y+.51);
+ \fill[dark] (0,\y) rectangle (.5,\y+.51);
+ \draw[wire] (0,\y-.61) rectangle (1,\y-.1);
+ \fill[sea] (\a,\y-.61) rectangle (\b,\y-.1);
+ \node[left] at (-.012,\y-.03) {\s};
+}
+\foreach \x/\y in {.25/1.5,.5/0}{\draw[accent,line width=1.05pt,dashed] (\x,\y-.8)--(\x,\y+.75);}
+\node[right,text=accent] at (1.01,1.45) {$G_A(1/2)=1/2$};
+\node[right,text=accent] at (1.01,-.05) {$G_A(1)=0$};
+\end{tikzpicture}
+\end{center}
+\figcap{1}{若只涂黑左半条，按四分之一处折叠可全部重合。折在正中间则只有端点可能相遇。各组的上行为原图，下行为镜像。}
+
+
+\minor{二　从长度到积分}
+对固定的 $t$，函数 $x\mapsto\ind_A(x)\ind_A(t-x)$ 是阶梯函数，只有有限个可能的不连续点。给定 $\varepsilon>0$，取总长度小于 $\varepsilon$ 的有限个小区间，把这些点盖在内部。沿小区间端点分割，只有在覆盖处才可能出现振幅，且振幅至多为 $1$。于是上、下 Darboux 和相差小于 $\varepsilon$。由 Darboux 可积性判据，
+\[
+  G_A(t)=\int_0^1\ind_A(x)\ind_A(t-x)\,\md x .
+\]
+单个端点不影响积分，以下统一采用开区间。改变一个零测集上的颜色同样不改变任何得分，因为可能受到影响的点都在这个零测集或它的镜像之中。
+
+\minor{三　谁先选，谁后选}
+涂色的人先选 $A$，希望重合尽量短。折纸的人看过 $A$ 后再选折点，希望重合尽量长。记 $\mathcal I_4$ 为 $[0,1]$ 内至多四个区间的并所成的集合族，允许端点相接或留出空隙。我们要证明
+\[
+ \boxed{\displaystyle \min_{A\in\mathcal I_4,\ |A|=1/2} M(A)=\frac29 .}
+\]
+先给出一种涂法，算出它对所有折点的最高分。再假设存在最高分更低的涂法，用几种区间配对迫使三条白色空隙的总长超过 $1/2$。取消段数限制后的最优值不在这条等式的范围内。
+\mininote{Lean 4 复核入口为 \tagcode{Folding.grid\_linear}、\tagcode{Folding.four\_lower} 和 \tagcode{Folding.four\_minimum}。}
+\eop
+\input{gridpage}
+\input{four}
+\end{document}

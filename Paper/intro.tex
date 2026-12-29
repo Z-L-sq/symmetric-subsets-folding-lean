@@ -1,0 +1,55 @@
+% Five-page main article
+\renewcommand{\secname}{问题与面积}
+\pdfbookmark[1]{涂黑一半的纸带}{start}
+{\sffamily\bfseries\color{dark}\fontsize{23}{29}\selectfont 涂黑一半的纸带，在哪里对折？\par}
+{\color{sea}\fontsize{12}{17}\selectfont 一维 Lebesgue 测度下的对称子集问题\par}
+\vspace{2pt}
+\lead{摘要}把单位纸带的一半涂黑。涂色者想尽量避免黑色重合，折纸者可以看完图案再选折点。本文给出一条可以逐格核对的纸带，排除 Martin 与 O'Bryant 猜想在一半处的取值。随后用不同疏密的短条纹，证明更强的上界
+\[
+ \color{accent}\Delta(1/2)<0.191362<\pi/16.
+\]
+至多涂四段时，精确答案为 $2/9$。不限制段数时，我们给出带误差保证的有限逼近公式，$\Delta(1/2)$ 的精确数值仍待确定。
+
+\minor{一条纸带的得分}
+设 $A\subset[0,1]$ 是黑色部分，$|A|=p$，其中 $|\cdot|$ 表示 Lebesgue 测度。折点为 $c$ 时，$x$ 的镜像是 $2c-x$。令 $t=2c$，把示性函数在纸带外补成零。记
+\[
+ G_A(t)=|A\cap(t-A)|=\int_{\R}\ind_A(x)\ind_A(t-x)\,\md x,\qquad
+ M(A)=\sup_{t\in\R}G_A(t).
+\]
+折叠时黑对黑，计分时量\textbf{展开后两侧合计}的长度。一对重合的黑格贡献两格。固定 $t$ 时，交集关于 $t/2$ 对称，而且包含 $A$ 中关于该点对称的每个子集。问题就是求
+\[
+ \Delta(p)=\inf\{M(A): A\subset[0,1]\ \text{可测},\ |A|=p\}.
+\]
+
+\minor{先计算得分曲线的面积}
+改变零测集上的颜色不会改变任一折点的得分，因为零测集的镜像仍是零测集。故可先用 Borel 集代替 $A$，使下式中的二元函数可测。由 Fubini 定理，对固定的 $x$ 作平移换元 $y=t-x$，得到
+\[
+ \int_{\R}G_A(t)\,\md t
+ =\int_{\R}\ind_A(x)\left(\int_{\R}\ind_A(t-x)\,\md t\right)\md x=p^2.
+\]
+曲线在 $[0,2]$ 外为零。它的高度不超过 $M=M(A)$，还不超过整条纸带和它的镜像的重合长度 $\min(t,2-t)$。于是面积至多等于下图梯形的面积。
+
+\begin{center}
+\begin{tikzpicture}[x=.385cm,y=.58cm,>=Stealth,font=\small]
+\fill[fog] (0,0)--(4,4)--(32,4)--(36,0)--cycle;
+\draw[wire,thin] (0,0)--(0,4.75) (36,0)--(36,.18);
+\draw[wire,dashed] (4,0)--(4,4) (32,0)--(32,4) (18,0)--(18,4);
+\draw[sea,line width=1.05pt] (0,0)--(4,4)--(32,4)--(36,0);
+\draw[accent,line width=1.05pt,line join=round] plot coordinates
+{(0,0)(1,1)(2,2)(3,3)(4,4)(5,3)(6,4)(7,3)(8,2)(9,2)(10,0)(11,3)(12,4)(13,4)(14,4)(15,2)(16,2)(17,4)(18,4)(19,4)(20,4)(21,3)(22,4)(23,3)(24,0)(25,0)(26,0)(27,2)(28,4)(29,2)(30,0)(31,0)(32,0)(33,1)(34,2)(35,1)(36,0)};
+\draw[graytext,->] (0,0)--(37.2,0) node[right] {$t$};
+\foreach \x/\s in {0/0,4/M,18/1,32/2-M,36/2}{\node[below,text=graytext] at (\x,0) {$\s$};}
+\draw[wire,dashed] (0,4)--(4,4);
+\node[left,text=sea] at (0,4) {$M$};
+\node[above,text=sea] at (13,4.04) {上界 $\min\{t,M,2-t\}$};
+\node[above,text=accent] at (27.8,4.04) {例中的 $G_A(t)$};
+\end{tikzpicture}
+\end{center}
+\figcap{1}{下一页四段纸带的得分曲线。梯形的上、下底分别为 $2-2M$ 和 $2$，高为 $M$。}
+因此 $p^2\le 2M-M^2$。由 $0\le M\le1$，得到每一种涂法都必须满足的下界
+\[
+ M(A)\ge 1-\sqrt{1-p^2},\qquad
+ \Delta(1/2)\ge 1-\frac{\sqrt3}{2}\approx 0.133975.
+\]
+\eop
+

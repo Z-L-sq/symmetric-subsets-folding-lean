@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Please cite the repository and the commit you used."
+authors:
+  - name: "ZLsq"
+title: "Symmetric subsets and the folding problem"
+repository-code: "https://github.com/Z-L-sq/symmetric-subsets-folding-lean"
+type: software

@@ -1,0 +1,36 @@
+Five.Spread.deviation {I : Five.Layout} (h : Five.Spread I) {L : List Five.Pair} (hn : L.Nodup)
+  (hp : (List.map Prod.swap L).Perm L) (t : ℝ) :
+  Five.total (Five.coord I) (List.map Five.weight L) - Five.distSum (Five.coord I) t (List.map Five.knot L) ≤
+    Folding.score (Five.strip I) (t + 2 * (I 0).l)
+'Five.Spread.deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.Spread.low {I : Five.Layout} (h : Five.Spread I) (he : Folding.len (Five.strip I) = 1 / 2)
+  (hl : ∀ (t : ℝ), Folding.score (Five.strip I) t < 3 / 14) : Five.Low (Five.coord I)
+'Five.Spread.low' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.median_exists (x : Five.X) (L : List Five.Row) : ∃ t, ∃ w ∈ Five.choices L, w.eval x = Five.distSum x t L
+'Five.median_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.run_sound {x : Five.X} (hx : Five.Good x) {D : List (List Five.Row)} (hd : ∀ C ∈ D, Five.Valid x C)
+  {L : List Five.Row} (hl : Five.AllNeg x L) {t : Five.Tree} {n : ℕ} (ht : Five.run D n L t = true) : False
+'Five.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.specs_ok : Five.specs.all Five.suitable = true
+'Five.specs_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.tree0_ok : Five.run (List.map Five.Spec.rows Five.specs) 16 (Five.base 0) Five.tree0 = true
+'Five.tree0_ok' depends on axioms: [propext]
+Five.tree1_ok : Five.run (List.map Five.Spec.rows Five.specs) 16 (Five.base 1) Five.tree1 = true
+'Five.tree1_ok' depends on axioms: [propext]
+Five.tree2_ok : Five.run (List.map Five.Spec.rows Five.specs) 16 (Five.base 2) Five.tree2 = true
+'Five.tree2_ok' depends on axioms: [propext]
+Five.tree3_ok : Five.run (List.map Five.Spec.rows Five.specs) 16 (Five.base 3) Five.tree3 = true
+'Five.tree3_ok' depends on axioms: [propext]
+Five.tree4_ok : Five.run (List.map Five.Spec.rows Five.specs) 16 (Five.base 4) Five.tree4 = true
+'Five.tree4_ok' depends on axioms: [propext]
+Five.impossible {x : Five.X} (h : Five.Low x) : False
+'Five.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.Example.rowOK : Folding.check Five.Example.marked 28 1 6 = true
+'Five.Example.rowOK' does not depend on any axioms
+Five.five_lower {S : Set ℝ} (hs : Folding.Legal S (1 / 2)) (hf : Five.AtMostFive S) :
+  ∃ t ∈ Set.Icc 0 2, 3 / 14 ≤ Folding.score S t
+'Five.five_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.five_peak : Folding.peak (Five.strip Five.Example.record) = 3 / 14
+'Five.five_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Five.five_minimum : IsLeast Five.values (3 / 14)
+'Five.five_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]

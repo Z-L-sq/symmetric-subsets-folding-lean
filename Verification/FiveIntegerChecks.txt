@@ -1,0 +1,8 @@
+Upper witness, C[1..55] = 1 2 3 2 1 0 0 0 2 4 6 4 2 0 0 0 3 4 5 2 3 4 6 6 6 6 6 6 6 6 6 6 5 4 4 6 6 4 2 2 1 4 5 6 3 4 5 6 6 4 3 2 3 2 1
+Verified 52 clauses, 276 retained rows, 668 signed sums.
+o=0  forks=435  leaves=2298  depth=12
+o=1  forks=363  leaves=1830  depth=10
+o=2  forks=674  leaves=3247  depth=11
+o=3  forks=404  leaves=2007  depth=11
+o=4  forks=442  leaves=2347  depth=12
+PASS. Checked 11729 contradictions. Sharp five-interval ratio 6/28 = 3/14.

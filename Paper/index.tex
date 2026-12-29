@@ -1,0 +1,42 @@
+% Lean reproducibility guide
+\pgtitle{核验说明}{从纸面论证到 Lean 定理}
+\lead{定义}在 \tagcode{Folding/Base.lean} 中，\tagcode{Legal A p} 表示 $A\subset[0,1]$、$A$ 对 Lebesgue 测度可测且长为 $p$。Lean 采用 Borel 可测空间，用 \tagcode{NullMeasurableSet A volume} 包括完备化中的集合。$\mathrm{score}\ A\ t$ 里的 $t$ 是折点的两倍。$\mathrm{peak}\ A$ 和 $\mathrm{delta}\ p$ 分别对应 $M(A)$ 和 $\Delta(p)$。
+
+\minor{主要结论的对应关系}
+\begingroup\small
+\renewcommand{\arraystretch}{1.33}
+\begin{tabularx}{\linewidth}{@{}lPl@{}}
+\toprule
+位置 & 所核验的结论 & \textsf{Folding} 命名空间中的定理\\
+\midrule
+第 1 页 & 梯形面积下界和一半时的取值 & \tagcode{tent\_lower}, \tagcode{tent\_half}\\
+第 2 页 & 所有实数折点上的直线插值 & \tagcode{grid\_linear}\\
+第 3 页 & 一条黑白纸带的准确峰值与最佳折点 & \tagcode{explicit\_strip}\\
+第 4 页 & 任意灰色阶梯表都给出真正的上界 & \tagcode{grid\_realize}\\
+第 5 页 & $16$ 格表和 $2512$ 格表的上界 & \tagcode{small\_upper}, \tagcode{fine\_upper}\\
+第 5 页 & 原猜想不成立，且 $\Delta(1/2)<0.191362$ & \tagcode{formula\_false}, \tagcode{upper\_decimal}\\
+附录 A & 四个区间的下界及达到它的例子 & \tagcode{four\_minimum}\\
+附录 B & 有限计算的两侧误差与极限 & \tagcode{effective\_half}, \tagcode{half\_limit}\\
+附录 C & 平方差控制与割线斜率 & \tagcode{rate}, \tagcode{secant}\\
+附录 D & 最佳折点及原文式 (1) 的等价性 & \tagcode{Legal.best\_fold}, \tagcode{original\_sup}\\
+附录 E & 两个短表和高密度下的等式 & \tagcode{hand10\_upper}, \tagcode{dense\_exact}\\
+附录 F & 半数黑格的最优值趋向原题的值 & \tagcode{original\_black\_limit}\\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\minor{如何用整数核验一整张长表}
+假设每个整数 $0\le u_i\le d$。取基数 $R=2^e>nd^2$，把整行写成一个整数 $Z=\sum_i u_i R^i$。展开平方，
+\[
+ Z^2=\sum_{k=1}^{2n-1}\left(\sum_{i+j+1=k}u_i u_j\right)R^{k-1}.
+\]
+每个括号至多有 $n$ 项，每项至多为 $d^2$，所以不会发生进位。依次读出 $Z^2$ 的各位就能检查所有对角线。文件 \tagcode{Packing.lean} 证明了这个检查方法的正确性。第 3 页取 $e=13$，第 5 页的大表取 $e=56$。数据本身在 \tagcode{Ink.lean} 和 \tagcode{Fine.lean} 中另用紧凑的二进制格式保存。
+
+\lead{复核方法}在源码包的 \tagcode{Folding} 目录按顺序运行以下命令。第一步按锁定版本构建，第二步列出陈述和公理依赖，第三步重新检查编译产物。
+\begin{verbatim}
+lake build Folding
+lake env lean Audit.lean
+lake env leanchecker --fresh -v Folding
+\end{verbatim}
+\mininote{首次运行前可以先按 README 获取 mathlib 缓存。另有纯 Python 的 \tagcode{Verification/verify.py}，使用双重循环独立复算，校对排印表、文本数据和 Lean 编码。浮点搜索不参与证明。}
+\eop

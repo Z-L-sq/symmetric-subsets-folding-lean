@@ -1,0 +1,109 @@
+Folding.original_sup {p : ℝ} (hp : p ∈ Set.Icc 0 1) : sSup (exactGuarantee p) = delta p
+'Folding.original_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.original_problem {p : ℝ} (hp : p ∈ Set.Icc 0 1) : IsGreatest (exactGuarantee p) (delta p)
+'Folding.original_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.symmetric_problem {p : ℝ} (hp : p ∈ Set.Icc 0 1) : IsGreatest (guaranteed p) (delta p)
+'Folding.symmetric_problem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.Legal.continuous_score {A : Set ℝ} {p : ℝ} (hs : Legal A p) : Continuous (score A)
+'Folding.Legal.continuous_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.Legal.best_fold {A : Set ℝ} {p : ℝ} (hs : Legal A p) : ∃ t ∈ Set.Icc 0 2, score A t = peak A
+'Folding.Legal.best_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.clip_exact {B : Set ℝ} {t q : ℝ} (hb : B ⊆ Set.Icc 0 1)
+  (hm : MeasureTheory.NullMeasurableSet B MeasureTheory.volume) (ht : t ∈ Set.Icc 0 2) (hs : rev B t = B)
+  (hq : q ∈ Set.Icc 0 (len B)) :
+  ∃ C ⊆ B, MeasureTheory.NullMeasurableSet C MeasureTheory.volume ∧ Folding.Symmetric C ∧ len C = q
+'Folding.clip_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.grid_linear {n : ℕ} (w : Fin n → ℝ) {h s : ℝ} (hh : 0 ≤ h) (hs : 0 ≤ s) (hs' : s ≤ h) (k : ℕ) :
+  grid h w (↑k * h + s) = (h - s) * diag w k + s * diag w (k + 1)
+'Folding.grid_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.ink4178_cert : check ink4178 4178 1 820 = true
+'Folding.ink4178_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.fine2512_cert : check fine2512 2512 4194304 8456579750772260 = true
+'Folding.fine2512_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.cert16 : check data16 16 50 7800 = true
+'Folding.cert16' depends on axioms: [propext]
+Folding.cert48 : check data48 48 1000 9215929 = true
+'Folding.cert48' depends on axioms: [propext]
+Folding.cert192 : check data192 192 10000 3678668884 = true
+'Folding.cert192' depends on axioms: [propext]
+Folding.small_peak_knot : count data16 16 14 = 7800
+'Folding.small_peak_knot' depends on axioms: [propext]
+Folding.fine_peak_knot : count fine2512 2512 2512 = 8456579750772260
+'Folding.fine_peak_knot' does not depend on any axioms
+Folding.four_lower {S : Set ℝ} (hs : Legal S (1 / 2)) (hf : AtMostFour S) : ∃ t ∈ Set.Icc 0 2, 2 / 9 ≤ score S t
+'Folding.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.four_minimum : IsLeast fourValues (2 / 9)
+'Folding.four_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.binary_peak {u : ℕ → ℕ} {n k b : ℕ} (hn : 0 < n) (hc : check u n 1 b = true) (hk : count u n k = b) :
+  peak (paper u n) = ↑b / ↑n ∧ score (paper u n) (↑k / ↑n) = ↑b / ↑n
+'Folding.binary_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.explicit_strip :
+  Legal counterexample (1 / 2) ∧
+    peak counterexample = 410 / 2089 ∧
+      score counterexample (907 / 2089) = 410 / 2089 ∧ peak counterexample < Real.pi / 16
+'Folding.explicit_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.small_upper : delta (1 / 2) ≤ 39 / 200
+'Folding.small_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.fine_upper : delta (1 / 2) ≤ 2114144937693065 / 11047892835893248
+'Folding.fine_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.upper_decimal : delta (1 / 2) < 191362 / 1000000
+'Folding.upper_decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.below_original : delta (1 / 2) < Real.pi / 16
+'Folding.below_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.formula_false : ¬∀ p ∈ Set.Icc 0 1, delta p = max (2 * p - 1) (Real.pi / 4 * p ^ 2)
+'Folding.formula_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.tent_half : 1 - √3 / 2 ≤ delta (1 / 2)
+'Folding.tent_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.tent_lower {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) : 1 - √(1 - p ^ 2) ≤ delta p
+'Folding.tent_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.center_lower {p : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) : 2 * p - 1 ≤ delta p
+'Folding.center_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.grid_realize {n : ℕ} {w : Fin n → ℝ} {p h B : ℝ} (hh : 0 < h) (full : ↑n * h = 1)
+  (hw : ∀ (i : Fin n), w i ∈ Set.Icc 0 1) (hm : (∑ i, w i) * h = p) (hb : ∀ (t : ℝ), grid h w t ≤ B) : delta p ≤ B
+'Folding.grid_realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.mesh_upper {n : ℕ} (hn : 0 < n) : delta (1 / 2) ≤ mesh n
+'Folding.mesh_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.mesh_lower {n m : ℕ} (hn : 0 < n) (hm : 0 < m) : (mesh n - ↑m / ↑n) / (1 + 1 / ↑m) ≤ delta (1 / 2)
+'Folding.mesh_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.effective_half {m : ℕ} (hm : 0 < m) :
+  delta (1 / 2) ≤ mesh (2 * m ^ 2) ∧ mesh (2 * m ^ 2) ≤ delta (1 / 2) + 1 / ↑m
+'Folding.effective_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.half_limit : Filter.Tendsto (fun m => mesh (2 * m ^ 2)) Filter.atTop (nhds (delta (1 / 2)))
+'Folding.half_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.interpolate {p q : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (hq : q ∈ Set.Icc 0 1) :
+  delta ((1 - q) * p + q) ≤ (1 - q) ^ 2 * delta p + 2 * q * (1 - q) * p + q ^ 2
+'Folding.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.dilute {p q : ℝ} (hp : 0 ≤ p) (hu : p ≤ 1) (hq : q ∈ Set.Icc 0 1) : delta (q * p) ≤ q ^ 2 * delta p
+'Folding.dilute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.monotone_delta {p y : ℝ} (hp : 0 ≤ p) (h : p ≤ y) (hy : y ≤ 1) : delta p ≤ delta y
+'Folding.monotone_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.rate {p y : ℝ} (hp : p ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) : |delta y - delta p| ≤ 5 / 3 * (y + p) * |y - p|
+'Folding.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.secant {p y : ℝ} (hp : p ∈ Set.Icc 0 1) (hy : y ∈ Set.Icc 0 1) (hne : y ≠ p) :
+  |delta y - delta p| / |y - p| ≤ 10 / 3 * max p y
+'Folding.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.hand10_upper : delta (1 / 2) ≤ 1979 / 10082
+'Folding.hand10_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.hand12_upper : delta (1 / 2) ≤ 311 / 1587
+'Folding.hand12_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.dense_exact {p : ℝ} (h : 11 / 16 ≤ p) (h' : p ≤ 1) : delta p = 2 * p - 1
+'Folding.dense_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.benchmark_lower {p : ℝ} (hp : 0 < p) (hu : p ≤ 1) : benchmark * p ^ 2 / 2 ≤ delta p
+'Folding.benchmark_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.benchmark_half : benchmark / 8 ≤ delta (1 / 2)
+'Folding.benchmark_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.tiled_approx {A : Set ℝ} {ε : ℝ} (ha : Legal A (1 / 2)) (ma : MeasurableSet A) (hs : A ⊆ Set.Ico 0 1)
+  (he : 0 < ε) : ∀ᶠ (m : ℕ) in Filter.atTop, ∃ s, s.card = m ∧ len (tiled s \ A) < ε
+'Folding.tiled_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.black_upper {m : ℕ} (hm : 0 < m) : delta (1 / 2) ≤ blackMesh m
+'Folding.black_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.black_lower {m : ℕ} (hm : 0 < m) {s : Finset (Fin (2 * m))} (hs : s.card = m) : blackMesh m ≤ peak (tiled s)
+'Folding.black_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.black_limit : Filter.Tendsto blackMesh Filter.atTop (nhds (delta (1 / 2)))
+'Folding.black_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.original_black_limit : Filter.Tendsto blackMesh Filter.atTop (nhds (sSup (exactGuarantee (1 / 2))))
+'Folding.original_black_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Folding.original_bounds :
+  1 - √3 / 2 ≤ sSup (exactGuarantee (1 / 2)) ∧
+    sSup (exactGuarantee (1 / 2)) ≤ 2114144937693065 / 11047892835893248 ∧ sSup (exactGuarantee (1 / 2)) < Real.pi / 16
+'Folding.original_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

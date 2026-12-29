@@ -1,0 +1,90 @@
+% Two-sided finite approximation for unrestricted measurable sets.
+\pgtitle{附录 B　从任意集合到网格}{网格会不会漏掉更好的涂法}
+定理 2 只给出了一个方向。为了知道最好的网格结果离原题有多远，还要把任意可测集合变成一张好用的表，而且误差不能依赖这个集合的形状。
+
+\res{定理 B}给定整数 $n\ge1$，令 $d=2n$。考虑所有长度为 $n$ 的整数表
+\[
+ \mathcal U_n=\left\{u:0\le u_i\le d,\ u_i\in\mathbb Z,\ \sum_{i=0}^{n-1}u_i=n^2\right\},
+ \qquad
+ Q(n)=\frac{1}{nd^2}\min_{u\in\mathcal U_n}\max_{1\le k<2n}
+             \sum_{i+j+1=k}u_i u_j .
+\]
+每格都取 $n$ 即为一张合格的表，故最小值存在。对任意正整数 $m$，有
+\[
+ \boxed{\displaystyle\frac{Q(n)-m/n}{1+1/m}\le\Delta(1/2)\le Q(n).} \tag{B1}
+\]
+特别地，取 $n=2m^2$，由 $\Delta(1/2)\le1/2$ 得
+\[
+ 0\le Q(2m^2)-\Delta(1/2)\le \frac1m .
+\]
+所以 $\Delta(1/2)=\lim_{m\to\infty}Q(2m^2)$。式中每一项都由有限次整数运算和一次除法确定。直接枚举需要考察至多 $(2n+1)^n$ 张表，规模随精度迅速增长。
+
+\minor{B.1　只按格取平均，会遇到什么问题}
+右侧不等式是定理 2。要证明左侧，取任意 $|A|=1/2$ 的涂法，记 $M=M(A)$。设 $h=1/n$，令 $A_i=A\cap[ih,(i+1)h)$，$a_i=n|A_i|$。则 $0\le a_i\le1$ 且 $\sum_i a_i=n/2$。由与第 1 页相同的换元，
+\[
+ \int_{\R}|A_i\cap(t-A_j)|\,\md t=|A_i||A_j| .
+\]
+若 $i+j+1=k$，被积函数只可能在 $[(k-1)h,(k+1)h]$ 内非零。这个区间宽达两格。直接用 $M$ 乘宽度，就会得到 $D_k(a)\le 2nM$，多出一个因子 $2$。
+
+\minor{B.2　一起估计相邻的多条对角线}
+改为同时考虑 $k\le i+j+1<k+m$ 的有序对。每对对应的支撑区间都落在同一个长为 $(m+1)h$ 的区间内，如下图所示。
+\begin{center}
+\begin{tikzpicture}[x=2.35cm,y=.45cm,font=\small]
+\foreach \j in {0,1,2,3,4,5}{\draw[wire,densely dashed] (\j,.15)--(\j,3.42);}
+\foreach \j in {0,...,3}{
+ \draw[sea,line width=2.2pt,line cap=round] (\j,3.2-.83*\j)--++(2,0);
+}
+\draw[accent,|-|] (0,.1)--(5,.1);
+\node[below] at (0,0) {$(k-1)h$};
+\node[below] at (2.5,0) {$m=4$，总宽 $5h$};
+\node[below] at (5,0) {$(k+4)h$};
+\end{tikzpicture}
+\end{center}
+对固定的 $t$，这些交集两两不交，总长至多为 $M$。积分并乘以 $n^2$，就有
+\[
+ \sum_{k\le i+j+1<k+m} a_i a_j\le (m+1)nM. \tag{B2}
+\]
+\eop
+
+\pgtitle{附录 B　平滑与舍入}{给每条对角线同一个误差保证}
+\minor{B.3　把相邻多条线的估计用于一条线}
+把 $a_i$ 在下标范围外补成零，对 $0\le i<n$ 定义滑动平均
+\[
+ b_i=\frac1m\sum_{s=0}^{m-1}a_{i+s}.
+\]
+每个 $b_i$ 仍在 $[0,1]$ 内。向左平移 $s$ 格时，最多丢掉最前面的 $s$ 个数，总损失至多为 $s$。对 $s$ 取平均，得到
+\[
+ \frac n2-\frac{m-1}{2}\le\sum_i b_i\le\frac n2 . \tag{B3}
+\]
+现在把一条对角线展开，
+\[
+ D_k(b)=\frac1{m^2}\sum_{s=0}^{m-1}\ 
+       \sum_{\substack{i+j+1=k\\0\le t<m}} a_{i+s}a_{j+t}.
+\]
+\lead{最关键的一步}固定 $s$，令 $u=i+s,\ v=j+t$，则
+$k+s\le u+v+1<k+s+m$。没有一项被重复计数，因为从 $u,v$ 可以先后算出
+\[
+ i=u-s,\qquad j=k-1-i,\qquad t=v-j .
+\]
+越界项本来就是零。由非负性和 (B2)，每个内和都不超过 $(m+1)nM$。共有 $m$ 个这样的内和，所以
+\[
+ D_k(b)\le (1+1/m)nM . \tag{B4}
+\]
+
+\minor{B.4　恢复恰好一半的黑色}
+先取 $c_i=\lfloor d b_i\rfloor/d$。每个数向下舍入不到 $1/d$，由 (B3) 得
+\[
+ 0\le \frac n2-\sum_i c_i\le \frac{m-1}{2}+\frac nd=\frac m2 .
+\]
+只要总和还不到 $n/2$，就选一个尚未到 $1$ 的坐标，加上 $1/d$。这一步总能做，因为 $dn/2=n^2$ 是整数，总容量又足够。记补足后的数为 $w_i$，增量为 $e_i=w_i-c_i$。于是 $0\le w_i\le1$，$\sum_i e_i\le m/2$，而 $(dw_i)_i\in\mathcal U_n$。
+
+\lead{为什么补黑不会让某一条线突然变高}由 $c_i\le b_i$ 及 $0\le w_i,c_i\le1$，
+\[
+ w_iw_j-b_i b_j\le w_iw_j-c_i c_j=e_iw_j+c_i e_j\le e_i+e_j.
+\]
+在 $i+j+1=k$ 这条线上，每个下标作为第一坐标至多出现一次，作为第二坐标也至多一次。所以
+\[
+ D_k(w)\le D_k(b)+2\sum_i e_i\le (1+1/m)nM+m .
+\]
+除以 $n$，再用 $Q(n)$ 的最小性，就有 $Q(n)\le(1+1/m)M+m/n$。对任意原涂法都成立，故取下确界即可得到 (B1)。\done
+\eop

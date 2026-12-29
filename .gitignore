@@ -1,0 +1,9 @@
+.lake/
+__pycache__/
+*.exe
+*.aux
+*.out
+*.log
+*.synctex.gz
+/checks/check_circle_pairs
+/checks/check_many_intervals

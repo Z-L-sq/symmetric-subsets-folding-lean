@@ -1,0 +1,39 @@
+% Back to the exact quantifiers of equation (1).
+\pgtitle{附录 D　回到原始定义}{最高分一定能取到吗}
+原文 [1] 的式 (1) 问，给定 $p$，所有长度恰好为 $p$ 的可测集 $A\subset[0,1)$，都含有多长的对称可测子集？更准确地说，要对那些\textbf{每个 $A$ 都能恰好取到}的长度求上确界。下面证明这个上确界就是第 1 页的 $\Delta(p)$，而且它本身也是一个可保证的长度。
+
+\minor{D.1　对一条固定的纸带，最佳折点存在}
+记 $R_tE=t-E$，$C_t=A\cap R_tA$。如第 1 页所述，把 $A$ 换成与它几乎处处相等的 Borel 集不会改变任一 $G_A(t)$。给定 $\varepsilon>0$，用 Lebesgue 测度的内外正则性，取紧集 $K$ 和开集 $U$ 满足
+\[
+ K\subset A\subset U,\qquad |A\setminus K|<\varepsilon/2,\qquad
+ |U\setminus A|<\varepsilon/2 .
+\]
+由紧性，存在 $\eta>0$ 使 $K$ 内任一点平移不到 $\eta$ 都还留在 $U$ 内。若 $|s-t|<\eta$，考察 $x\in C_s\setminus C_t$。有 $s-x\in A$ 但 $t-x\notin A$。若 $s-x\notin K$，它在第一块误差里。若 $s-x\in K$，则 $t-x\in U\setminus A$。所以
+\[
+ C_s\subset C_t\cup R_s(A\setminus K)\cup R_t(U\setminus A).
+\]
+反射保测度，故 $G_A(s)-G_A(t)<\varepsilon$。互换 $s,t$ 得到连续性。在紧区间 $[0,2]$ 上取到的最大值也是全实轴上的最大值，因为在区间以外得分为零。
+
+\minor{D.2　从“至少这么长”得到“恰好这么长”}
+回到原来的 $A$，取最佳折点 $c=t/2\in[0,1]$。集合 $B=A\cap(t-A)$ 满足 $t-B=B$，且 $|B|=M(A)\ge\Delta(p)$。让一个对称窗口从中心逐渐向两侧打开，记
+\[
+ H(r)=|B\cap[c-r,c+r]|,\qquad 0\le r\le1 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.49cm,font=\small]
+\fill[sand] (3.65,-.22) rectangle (12.35,1.08);
+\foreach \x/\w in {0/1.3,2.5/2.5,6.5/1.15,8.35/1.15,11/2.5,14.7/1.3}
+  {\fill[sea] (\x,0) rectangle ++(\w,.6);}
+\foreach \x/\w in {3.65/1.35,6.5/1.15,8.35/1.15,11/1.35}
+  {\fill[accent] (\x,0) rectangle ++(\w,.6);}
+\foreach \x/\lab in {3.65/{c-r},8/{c},12.35/{c+r}}{
+ \draw[graytext,dashed] (\x,1.11)--(\x,-.28) node[below] {$\lab$};}
+\node[sea] at (-.75,.32) {$B$};
+\end{tikzpicture}
+\end{center}
+窗口半径变化 $|r-s|$ 时，总共至多扫过长 $2|r-s|$ 的部分。所以 $|H(r)-H(s)|\le2|r-s|$。又 $H(0)=0$，$H(1)=M(A)$。由介值定理，某个窗口使 $H(r)=\Delta(p)$。窗口和 $B$ 同心对称，交集仍然对称。
+
+反过来，若每个这样的 $A$ 都包含长度为 $q$ 的对称子集，它必落在相应的 $C_t$ 里，所以 $q\le M(A)$。对定义在 $[0,1]$ 上的涂法，先去掉点 $1$ 即可，所有折点得分都不变。取下确界便得 $q\le\Delta(p)$。\done
+
+\mininote{对每个 $A$ 找到一个使 $G_A$ 最大的 $t$，并不能推出存在使 $M(A)$ 最小的 $A$。这两次取极值的对象不同。}
+\eop

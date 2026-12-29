@@ -1,0 +1,54 @@
+% Direct approximation by binary rows. Compare [1], §3.1.
+\pgtitle{附录 F　只用黑白格}{任意可测集也能用恰好一半的黑格逼近}
+附录 B 允许格子有深浅，优点是能够算出误差界。若只要求极限正确，连深浅也可以去掉。这里给出一个直接的证明。文献 [1] §3.1 也用过有限个区间与离散集合之间的联系。
+
+\res{定理 F}把纸带分成 $2m$ 格，必须且只能涂黑其中 $m$ 格。记这些涂法中最小的最高分为 $P_m$。由式 (1)，
+\[
+ P_m=\frac1{2m}
+ \min_{\substack{S\subset\{0,\ldots,2m-1\}\\\# S=m}}
+ \max_k\#\{(i,j)\in S^2:i+j+1=k\}.
+ \qquad \boxed{\lim_{m\to\infty}P_m=\Delta(1/2).}
+\]
+
+\minor{F.1　先控制改色造成的误差}
+若把 $A$ 改成 $B$，新产生的重合部分里，至少有一个点是刚涂黑的。令 $E=B\setminus A$，则对任意 $t$ 都有
+\[
+ B\cap(t-B)\subset \bigl(A\cap(t-A)\bigr)\cup E\cup(t-E).
+\]
+所以 $M(B)\le M(A)+2|B\setminus A|$。总长相同时，还有
+\[
+ |B\setminus A|=|B|-|A\cap B|=|A|-|A\cap B|=|A\setminus B|.
+\]
+
+\minor{F.2　怎样保证黑格数恰好是格数的一半}
+给定 $\varepsilon>0$，按下确界定义选取 $|A|=1/2$ 使 $M(A)<\Delta(1/2)+\varepsilon/2$。可先换成 $[0,1)$ 内与它几乎处处相等的 Borel 集。再取紧集 $K$ 和开集 $U$ 满足
+\[
+ K\subset A\subset U,\qquad |A\setminus K|<\varepsilon/4,\qquad
+ |U\setminus A|<\varepsilon/4 .
+\]
+用左闭右开的等长格，先把碰到 $K$ 的小格全部涂黑，记它们的并为 $V$。因为 $K$ 紧且包含于开集 $U$，只要格长 $1/(2m)$ 足够小，就有 $K\subset V\subset U$。
+
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.52cm,font=\footnotesize]
+\foreach \x/\w in {-.15/4.36,4.89/2.27,9.92/3.34,13.86/4.32}
+ {\draw[sea,line width=2pt,line cap=round] (\x,1.74)--++(\w,0);}
+\foreach \i in {0,1,2,3,5,6,10,11,12,14,15,16,17}
+ {\fill[fog] (\i,.05) rectangle ++(1,1.14);}
+\draw[wire] (0,.05) rectangle (18,1.19);
+\foreach \i in {1,...,17}{\draw[wire] (\i,.05)--(\i,1.19);}
+\foreach \x/\w in {.8/1.65,2.79/.78,5.72/.71,10.16/2.04,14.91/1.32,16.91/.27}
+ {\fill[accent] (\x,.40) rectangle ++(\w,.44);}
+\node[left,text=sea] at (-.22,1.74) {$U$};
+\node[left,text=accent] at (-.22,.62) {$K$};
+\end{tikzpicture}
+\end{center}
+\mininote{浅底格组成 $V$。格子太多时可以删掉一些，格子太少时可以另添一些。}
+
+若 $V$ 有至少 $m$ 格，任意保留 $m$ 格得到 $B\subset U$，故 $|B\setminus A|\le|U\setminus A|$。若不到 $m$ 格，任意补到 $m$ 格得到 $B\supset K$，故 $|B\setminus A|=|A\setminus B|\le|A\setminus K|$。两种情形都给出
+\[
+ \Delta(1/2)\le P_m\le M(B)\le M(A)+2|B\setminus A|<\Delta(1/2)+\varepsilon.
+\]
+这对所有充分大的 $m$ 成立，定理得证。\done
+
+\mininote{这里多细才够，取决于 $K$ 和 $U$。定理 F 本身没有给定一个统一的格数。需要预先指定精度时，用附录 B。}
+\eop

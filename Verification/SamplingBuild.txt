@@ -1,0 +1,11 @@
+✔ [2207/2212] Built Sharp.Roots (10s)
+✔ [2208/2212] Built Sharp.Band (9.4s)
+✔ [2209/2212] Built Sharp.Arc (11s)
+✔ [2210/2212] Built Sharp.Kernel (9.8s)
+✔ [2211/2216] Built Sharp.Moment (10s)
+✔ [2701/2708] Built Sharp.Blend (10s)
+✔ [2703/2708] Built Sharp.Peak (10s)
+✔ [2705/2708] Built Sharp.Mass (11s)
+✔ [2706/2708] Built Sharp.Finish (11s)
+✔ [2707/2708] Built Sharp (10s)
+Build completed successfully (2708 jobs).

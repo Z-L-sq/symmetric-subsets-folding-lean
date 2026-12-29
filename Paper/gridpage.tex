@@ -1,0 +1,67 @@
+\pgtitle{网格上的折点}{为什么只算有限个折点就够了}
+把纸带等分成 $n$ 格，格长 $h=1/n$，从 $0$ 开始编号。第 $i$ 格是 $I_i=(ih,(i+1)h)$，端点可以忽略。黑格记 $a_i=1$，白格记 $a_i=0$。先看一个四段的例子。
+\begin{center}
+\begin{tikzpicture}[x=.747cm,y=.67cm,font=\footnotesize]
+\foreach \j in {0,...,17}{\node[text=graytext] at (\j+.5,1.13) {\j};}
+\foreach \y/\s in {0/{A},-1.06/{1-A},-2.12/{A\cap(1-A)}}{
+  \draw[wire] (0,\y) rectangle (18,\y+.68);
+  \node[left,text=graytext] at (-.09,\y+.34) {$\s$};
+}
+\foreach \j in {0,1,2,3,5,10,11,16,17}{\fill[dark] (\j,0) rectangle ++(1,.68);}
+\foreach \j in {0,1,6,7,12,14,15,16,17}{\fill[sea] (\j,-1.06) rectangle ++(1,.68);}
+\foreach \j in {0,1,16,17}{\fill[accent] (\j,-2.12) rectangle ++(1,.68);}
+\foreach \y in {0,-1.06,-2.12}{
+ \foreach \j in {1,...,17}{\draw[wire,line width=.27pt] (\j,\y)--++(0,.68);}
+}
+\draw[accent,densely dashed,line width=1pt] (9,.81)--(9,-2.33);
+\node[below,text=accent] at (9,-2.28) {$c=1/2$};
+\end{tikzpicture}
+\end{center}
+\figcap{2}{在正中间对折，第 $i$ 格遇到第 $17-i$ 格。重合部分含第 $0,1,16,17$ 格，得分为 $4/18$。}
+
+\minor{先数恰好对齐的情形}
+当 $t=kh$ 时，$I_j$ 的镜像为 $I_{k-1-j}$。定义对角线和
+\[
+ D_k=\sum_{\substack{0\le i,j<n\\i+j+1=k}}a_i a_j,\qquad G_A(kh)=hD_k.
+\]
+这里数有序对。例如图 2 中，$(0,17)$ 和 $(17,0)$ 各贡献一格。若格子恰好映到自己，就只数一次。空和为零，特别地 $D_0=D_{2n}=0$。
+
+\minor{折点落在两次对齐之间时}
+写 $t=kh+s$，其中 $0\le s\le h$。固定 $j$，它的镜像从 $I_{k-1-j}$ 向右平移 $s$。它在旧格内还剩 $h-s$，进入右边新格的部分长 $s$，与其余格子至多在端点相交。
+\begin{center}
+\begin{tikzpicture}[x=5.7cm,y=.61cm,font=\small,>=Stealth]
+ \fill[fog] (0,0) rectangle (2,.65);
+ \draw[graytext] (0,0) rectangle (2,.65) (1,0)--(1,.65);
+ \node[text=graytext] at (.5,.33) {$I_{k-1-j}$};
+ \node[text=graytext] at (1.5,.33) {$I_{k-j}$};
+ \draw[wire,dashed] (.31,0)--(.31,-1.5) (1,0)--(1,-1.5) (1.31,0)--(1.31,-1.5);
+ \draw[->,graytext] (0,-.54)--(.305,-.54) node[midway,below] {$s$};
+ \fill[sea] (.31,-.26) rectangle (1,-.85);
+ \fill[accent] (1,-.26) rectangle (1.31,-.85);
+ \node[text=white] at (.655,-.55) {$h-s$};
+ \node[text=white] at (1.155,-.55) {$s$};
+ \draw[graytext,|-|] (.31,-1.18)--(1.31,-1.18) node[midway,below] {$t-I_j$};
+\end{tikzpicture}
+\end{center}
+把所有黑格的贡献相加，得到
+\[
+ \emphcol{G_A(kh+s)=(h-s)D_k+sD_{k+1}.} \tag{1}
+\]
+右端是相邻两个得分的线性插值，所以中间不会出现更高的峰。由此得到精确公式
+\[
+ \boxed{\displaystyle M(A)=\frac1n\max_{1\le k<2n}D_k.}
+\]
+\lead{小例子的完整核算}图 2 中黑格编号为 $0,1,2,3,5,10,11,16,17$。只需让每两个编号相加，再加一，统计各结果出现的次数。按 $k=1,\ldots,35$ 排列，得到
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrrrr}
+k=1\ \text{至}\ 18 &1&2&3&4&3&4&3&2&2&0&3&4&4&4&2&2&4&4\\
+k=19\ \text{至}\ 35 &4&4&3&4&3&0&0&0&2&4&2&0&0&0&1&2&1
+\end{array}
+\]
+最大值为 $4$。这条纸带的最高分恰好为 $2/9$。%
+\ifdefined\fourpaper
+我们已经找到了最高分为 $2/9$ 的四段涂法。余下要证明，即使允许四段的端点在实数轴上任意移动，也做不到更低。
+\else
+若只准用至多四个区间，这个数还能否再降低？完整版附录 A 将证明不能。下面放开段数限制。
+\fi
+\eop

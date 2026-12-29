@@ -1,0 +1,78 @@
+Sharp.ortho {N i j : ℕ} (hi : i < N) (hj : j < N) :
+  ∑ k ∈ Finset.range N, (Sharp.root N ^ k) ^ i * (starRingEnd ℂ) (Sharp.root N ^ k) ^ j = if i = j then ↑N else 0
+'Sharp.ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.Band.quad {d N M : ℕ} {f : ℂ → ℂ} (h : Sharp.Band d f) (hN : d < N) (hM : d < M) {s : ℂ} (hs : ‖s‖ = 1) :
+  ↑M * ∑ k ∈ Finset.range N, f (s * Sharp.root N ^ k) = ↑N * ∑ k ∈ Finset.range M, f (Sharp.root M ^ k)
+'Sharp.Band.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.pair_quad {d e N M : ℕ} {u v : ℂ → ℝ} (h : Sharp.Band d fun z => ↑(u z)) (k : Sharp.Band e fun z => ↑(v z))
+  (hN : d + e < N) (hM : d + e < M) {s : ℂ} (hs : ‖s‖ = 1) (t : ℂ) :
+  ↑M * ∑ i ∈ Finset.range N, u (s * Sharp.root N ^ i) * v (t * (starRingEnd ℂ) (Sharp.root N ^ i)) =
+    ↑N * ∑ j ∈ Finset.range M, u (Sharp.root M ^ j) * v (t * s * (starRingEnd ℂ) (Sharp.root M ^ j))
+'Sharp.pair_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.energy_sum {n N : ℕ} (h : n ≤ N) (a : ℕ → ℝ) :
+  ∑ k ∈ Finset.range N, Sharp.energy n a (Sharp.root N ^ k) = ↑N * ∑ i ∈ Finset.range n, a i ^ 2
+'Sharp.energy_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.K_sum {n N : ℕ} (hn : 0 < n) (h : n ≤ N) : ∑ k ∈ Finset.range N, Sharp.K n N (Sharp.root N ^ k) = 1
+'Sharp.K_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.K_chord {n N : ℕ} (hn : 0 < n) (h : n < N) :
+  ∑ k ∈ Finset.range N, ‖Sharp.root N ^ k - 1‖ ^ 2 * Sharp.K n N (Sharp.root N ^ k) = 10 / (↑n ^ 2 + 2 * ↑n + 2)
+'Sharp.K_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.arc_length {a : ℝ} (ha : 0 ≤ a) (hb : a ≤ Real.pi / 2) :
+  24 * a ≤ Real.pi * (4 * (2 * Real.sin a) + (2 * Real.sin a) ^ 2)
+'Sharp.arc_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.osc_est {a r : ℝ} (hr : 5 ≤ r) (ha : 0 ≤ a) (hb : a ≤ Real.pi / 2) :
+  (2 * Real.cos (r * a)) ^ 2 ≤ 3 / 2 * (r * (2 * Real.sin a) - 3) ^ 2 + 1 / 2
+'Sharp.osc_est' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.high_moment {n N r : ℕ} (hr : n ≤ r) (hN : n + r ≤ N) :
+  ∑ k ∈ Finset.range N, (Sharp.root N ^ k) ^ r * ↑(Sharp.K n N (Sharp.root N ^ k)) = 0
+'Sharp.high_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.K_displacement {n N : ℕ} (hn : 4 ≤ n) (h : 2 * n + 1 ≤ N) :
+  ∑ k ∈ Finset.range N, Sharp.gap N k * Sharp.K n N (Sharp.root N ^ k) ≤ ↑N / (2 * ↑n)
+'Sharp.K_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.blend_mem {m n : ℕ} {a : Fin m → ℝ} (ha : ∀ (i : Fin m), a i ∈ Set.Icc 0 1) (hn : 0 < n) (h : n ≤ 2 * m) {z : ℂ}
+  (hz : ‖z‖ = 1) : Sharp.blend n a z ∈ Set.Icc 0 1
+'Sharp.blend_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.blend_sum {m N n : ℕ} {a : Fin m → ℝ} (hn : 0 < n) (h : n ≤ 2 * m) (hN : n ≤ N) (he : ∑ i, a i = ↑m / 2) {z : ℂ}
+  (hz : ‖z‖ = 1) : ∑ k ∈ Finset.range N, Sharp.blend n a (z * Sharp.root N ^ k) = ↑N / 4
+'Sharp.blend_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.samples_eq {n m : ℕ} (hn : 0 < n) (hm : n ≤ m) (a : Fin m → ℝ) {s : ℂ} (hs : ‖s‖ = 1) (t : ℂ) :
+  ↑(2 * m) *
+      ∑ i ∈ Finset.range (2 * n),
+        Sharp.blend n a (s * Sharp.root (2 * n) ^ i) * Sharp.blend n a (t * (starRingEnd ℂ) (Sharp.root (2 * n) ^ i)) =
+    ↑(2 * n) *
+      ∑ k ∈ Finset.range (2 * m),
+        Sharp.K n (2 * m) (Sharp.root (2 * m) ^ k) *
+          ∑ j,
+            a j *
+              Sharp.blend n a
+                ((starRingEnd ℂ) (Sharp.root (2 * m) ^ ↑j) * (t * s * (starRingEnd ℂ) (Sharp.root (2 * m) ^ k)))
+'Sharp.samples_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.sample_diag {n m : ℕ} {a : Fin m → ℝ} {B : ℝ} (ha : ∀ (i : Fin m), a i ∈ Set.Icc 0 1) (hn : 0 < n) (hm : n ≤ m)
+  (hb : ∀ (k : ℕ), Folding.diag a k ≤ ↑m * B) {s : ℂ} (hs : ‖s‖ = 1) (k : ℕ) :
+  Folding.diag (Sharp.sample n a s) k ≤ ↑n * B
+'Sharp.sample_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.leakage {n m : ℕ} {a : Fin m → ℝ} (ha : ∀ (i : Fin m), a i ∈ Set.Icc 0 1) (hn : 4 ≤ n) (h : 2 * n + 1 ≤ 2 * m) :
+  ∑ j ∈ Finset.range m, Sharp.blend n a (Sharp.root (2 * m) ^ (m + j)) ≤ ↑(2 * m) / (2 * ↑n)
+'Sharp.leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.select_offset {n m r : ℕ} {a : Fin m → ℝ} (ha : ∀ (i : Fin m), a i ∈ Set.Icc 0 1) (he : ∑ i, a i = ↑m / 2)
+  (hn : 4 ≤ n) (hr : 2 ≤ r) (hm : m = n * r) : ∃ s, ‖s‖ = 1 ∧ ↑n / 2 - 1 ≤ ∑ i, Sharp.sample n a s i
+'Sharp.select_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.round_two {n : ℕ} {b : Fin n → ℝ} (hb : ∀ (i : Fin n), b i ∈ Set.Icc 0 1) (hn : 0 < n)
+  (hl : ↑n / 2 - 1 ≤ ∑ i, b i) (hu : ∑ i, b i ≤ ↑n / 2) :
+  ∃ v,
+    (∀ (i : Fin n), v i ≤ 2 * n) ∧
+      ∑ i, v i = n * n ∧ ∀ (k : ℕ), Folding.diag (fun i => ↑(v i) / (2 * ↑n)) k ≤ Folding.diag b k + 2
+'Sharp.round_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.compare_grids {n m r : ℕ} (hn : 4 ≤ n) (hr : 2 ≤ r) (hm : m = n * r) : Folding.mesh n ≤ Folding.mesh m + 2 / ↑n
+'Sharp.compare_grids' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.certified {n : ℕ} (hn : 0 < n) :
+  Folding.delta (1 / 2) ≤ Folding.mesh n ∧ Folding.mesh n ≤ Folding.delta (1 / 2) + 2 / ↑n
+'Sharp.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.grid_limit : Filter.Tendsto Folding.mesh Filter.atTop (nhds (Folding.delta (1 / 2)))
+'Sharp.grid_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.enclosure (m : ℕ) (hm : 0 < m) :
+  Folding.mesh (2 * m) - 1 / ↑m ≤ Folding.delta (1 / 2) ∧ Folding.delta (1 / 2) ≤ Folding.mesh (2 * m)
+'Sharp.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sharp.unique_value (x : ℝ) :
+  (∀ (m : ℕ), 0 < m → Folding.mesh (2 * m) - 1 / ↑m ≤ x ∧ x ≤ Folding.mesh (2 * m)) ↔ x = Folding.delta (1 / 2)
+'Sharp.unique_value' depends on axioms: [propext, Classical.choice, Quot.sound]

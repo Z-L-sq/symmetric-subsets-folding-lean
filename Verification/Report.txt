@@ -1,0 +1,26 @@
+Folding proof (original verification record)
+Lean (version 4.32.2, x86_64-w64-windows-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)
+Mathlib pinned at 905b95818eb32af7874a58b427f50c1711a5e96c
+
+The following commands terminated successfully (exit status 0).
+> lake build Folding                                Build.txt
+> lake env lean Audit.lean                          Audit.txt
+> lake env leanchecker --fresh -v Folding           Replay.txt
+> python Verification/verify.py                     IntegerChecks.txt
+
+> lake build Five                                    FiveBuild.txt
+> lake env lean AuditFive.lean                       FiveAudit.txt
+> lake env leanchecker --fresh -v Five                FiveReplay.txt
+> python Verification/verify_five.py                  FiveIntegerChecks.txt
+
+> lake build Sharp                                   SamplingBuild.txt
+> lake env lean AuditSharp.lean                       SamplingAudit.txt
+> lake env leanchecker --fresh -v Sharp               SamplingReplay.txt
+
+Build logs are incremental. The --fresh commands replay the dependencies.
+Inspected 47 main, 15 Five, and 22 Sharp statements with #print axioms.
+The union of their dependencies is contained in
+  propext, Classical.choice, Quot.sound
+No custom axioms or admitted proofs in the main project.
+The two Python programs provide independent checks outside Lean.
+Prepared 2026-12-27 12:41 UTC

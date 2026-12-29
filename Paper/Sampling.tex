@@ -1,0 +1,263 @@
+% !TeX program = xelatex
+\input{format}
+\renewcommand{\reportname}{纸带对折　从细格到粗格}
+\newcommand{\C}{\mathbb C}
+\newcommand{\om}{\omega}
+\newcommand{\Reg}{\Delta(1/2)}
+\beginpaper
+\hypersetup{pdftitle={涂黑一半的纸带　格数与逼近误差}}
+\pgtitle{补充论文　定理与思路}{用多少格可以确定一个误差范围}
+\lead{摘要}把单位纸带涂黑一半，在任意位置对折，量出展开后黑色重合部分的总长。我们证明，用 $n$ 格、每格有 $2n+1$ 种灰度的有限问题逼近原题，误差至多 $2/n$。证明用到单位圆上的等比数列求和、正弦函数的凹性和取整。全文没有使用无穷傅里叶级数的收敛定理。
+
+\minor{1　把问题写成只含整数的式子}
+让 $A$ 遍历 $[0,1]$ 内所有测度为 $1/2$ 的可测集。将 $\sup_t |A\cap(t-A)|$ 对这些 $A$ 取下确界，记为 $\Reg$。灰度为 $a_i$ 表示第 $i$ 格涂黑的比例。对 $n$ 个格子从 $0$ 开始编号，令
+\[
+ D_k(a)=\sum_{\substack{0\le i,j<n\\i+j=k}}a_i a_j,\qquad
+ Q(n)=\frac1n\min_{a}\ \max_{0\le k\le 2n-2}D_k(a).
+\]
+这里 $a_i=u_i/(2n)$，每个 $u_i$ 都是 $0$ 至 $2n$ 的整数，且 $\sum_i u_i=n^2$。这就保证平均灰度为 $1/2$。本篇的 $D_k$ 对应主文的 $D_{k+1}$，两者只差下标。
+
+\res{定理}对每个正整数 $n$，都有
+\[
+ \boxed{Q(n)-\frac2n\le\Reg\le Q(n).}\tag{1}
+\]
+代入 $n=2j$，$j$ 取遍正整数，得到只由有理数端点决定的刻画
+\[
+ \{\Reg\}=\bigcap_{j=1}^\infty [Q(2j)-1/j,\ Q(2j)] .
+\]
+每个区间都包含所求的数，且区间长度趋于零，故不可能再包含第二个公共点。
+
+\lead{例子}把 $n$ 取成 $2\,000$，上下界的间距就是 $0.001$。主文附录 B 的估计用 $2\,000\,000$ 格能保证同样的间距。格数变小有助于理解误差的来源，但即使只有 $2\,000$ 格，逐项枚举也远超一般计算机的能力。式 (1) 没有给出精确到小数点后三位的数值。
+
+\minor{2　只需解决从细格到粗格的一步}
+主文用条纹构造证明 $\Reg\le Q(n)$，并证明 $Q(2b^2)\to\Reg$。下面将对 $n\ge4$、整数 $r\ge2$ 和 $m=nr$ 证明
+\[
+ \boxed{Q(n)\le Q(m)+2/n.}\tag{2}
+\]
+取 $b=n,2n,3n,\ldots$，则 $2b^2$ 是 $n$ 的倍数。把 (2) 中的 $m$ 取为 $2b^2$ 再令 $b$ 趋于无穷，就得到 (1)。当 $1\le n\le3$ 时，取每一格都为 $1/2$，便有 $Q(n)\le1/4\le2/n$，结论显然成立。
+
+\begin{center}
+\begin{tikzpicture}[x=.575cm,y=.61cm,font=\footnotesize]
+\fill[fog] (0,0) rectangle (12,.82);
+\draw[wire] (0,0) rectangle (24,.82);
+\foreach \x in {0,...,23}{\draw[wire,thin] (\x,0)--(\x,.82);}
+\foreach \x in {1,4,7,10}{\fill[sea] (\x+.5,.41) circle (2.5pt);}
+\foreach \x in {13,16,19,22}{\draw[accent,thick] (\x+.5,.41) circle (2.5pt);}
+\node[above,sea] at (6,.82) {原来 $m=12$ 格};
+\node[above,accent] at (18,.82) {再补 $12$ 个空格};
+\foreach \x in {1,4,7,10,13,16,19,22}{\node[below,graytext] at (\x+.5,0){\x};}
+\end{tikzpicture}
+\end{center}
+\figcap{1}{把 $24$ 格首尾相接。先平滑，再每隔 $r=3$ 格取样。这里只画出起点为 $1$ 的一组。最后保留左侧四个实心点。}
+\eop
+
+\pgtitle{等距取样　基本工具}{为什么取样能够保住乘积的平均值}
+\minor{3　一个有限的等比数列}
+把单位圆上的点写成复数 $z$，$\bar z$ 为共轭，故 $z\bar z=1$。令 $\zeta_L=e^{2\pi\mathrm i/L}$。对 $0\le i,j<L$，如果 $i=j$，下面每一项等于 $1$。否则它们组成公比不为 $1$ 的等比数列，且这个公比的 $L$ 次方等于 $1$。因此
+\[
+ \frac1L\sum_{k=0}^{L-1}(\zeta_L^k)^i\,\overline{(\zeta_L^k)}^{\,j}
+ =\begin{cases}1&i=j,\\0&i\ne j.\end{cases}\tag{3}
+\]
+把所有取样点乘以同一个单位复数 $s$，结果不变。此时左边多出因子 $s^i\bar s^j$，当 $i=j$ 时因子是 $1$，当 $i\ne j$ 时原来的和是 $0$。
+
+\lead{直接推论}设 $F(z)$ 可由 $z^i\bar z^j$，$0\le i,j\le d$ 的有限线性组合表示。只要 $L>d$，$F$ 在 $L$ 个等距点上的平均值就与点数和起点都无关。特别地，如果 $F,G$ 都能取 $d=n-1$，那么 $F(z)G(t\bar z)$ 能取 $d=2n-2$。这里 $t$ 为单位复数，因此 $2n$ 个点已经足够。
+
+\minor{4　选取非负的权重}
+固定 $N=2m$，记 $\om=\zeta_N$，$\beta=\zeta_{2n}=\om^r$。我们要在圆上把每个点的灰度分给邻点。设
+\[
+ b_j=(j+1)(n-j)\quad(0\le j<n),\qquad
+ P(z)=\sum_{j=0}^{n-1}b_jz^j,\qquad S=\sum_{j=0}^{n-1}b_j^2,
+ \qquad K(z)=\frac{|P(z)|^2}{NS}.
+\]
+把 $P(z)\overline{P(z)}$ 展开就知道 $K$ 的两个指数都至多为 $n-1$。在 (3) 中相加时，只有同下标的项留下。因此
+\[
+ K(z)\ge0,\qquad \sum_{k=0}^{N-1}K(\om^k)=1,\qquad
+ \sum_{k=0}^{N-1}K(s\om^k)=1\quad(|s|=1).\tag{4}
+\]
+由于 $b_j$ 都是实数，还有 $K(\bar z)=K(z)$。该权重在 $1$ 附近较大。要定量说明它把灰度搬了多远，需要第 4、5 页的估计。
+
+\minor{5　把输入的灰度摊开}
+选取实现 $Q(m)$ 的一行 $a_0,\ldots,a_{m-1}$。把它放在前半圈，后半圈填零。定义
+\[
+ V(z)=\sum_{j=0}^{m-1}a_j K(\bar\om^{\,j}z).
+\]
+$V$ 的两个指数仍至多为 $n-1$。由 (4)，$0\le V(z)\le1$。先对 $k$ 求和再对 $j$ 求和，得到 $\sum_{k<N}V(\om^k)=\sum_{j<m}a_j=m/2$。两种点数的平均值相同，所以
+\[
+ \sum_{i=0}^{2n-1}V(s\beta^i)=\frac{2n}{N}\frac m2=\frac n2
+ \qquad (|s|=1).\tag{5}
+\]
+\eop
+
+\pgtitle{保持上界　按下标和分组}{粗格上的每条对角线都不会超标}
+\minor{6　先把一张表与平滑后的表相乘}
+记 $B=Q(m)$。我们知道对每个整数 $k$ 都有 $D_k(a)\le mB$。固定 $|z|=1$，按两格的下标和分组，就有
+\[
+\begin{aligned}
+ \sum_{i<m}a_i V(\bar\om^{\,i}z)
+ &=\sum_{i,j<m}a_i a_j K(\bar\om^{\,i+j}z)\\
+ &=\sum_{k=0}^{N-1}D_k(a)K(\bar\om^{\,k}z)\le mB .
+\end{aligned}\tag{6}
+\]
+最后一步用到权重和为 $1$。注意 $i+j\le 2m-2<N$，不同的下标和在圆上没有碰到一起。这就是先把长度加倍的原因。
+
+\minor{7　再平滑一次，同时减少取样点数}
+固定 $|s|=|t|=1$。对任意 $|p|=1$，在函数
+\[
+ F(z)=K(z)V(tp\bar z)
+\]
+中代入 $z=p\beta^i$，第二个因子的自变量就成为 $t\bar\beta^{\,i}$。另一方面，$F$ 的两个指数至多为 $2n-2$。由 (3) 后面的推论，两种取样的平均值相等，即
+\[
+ \frac{1}{2n}\sum_{i<2n}K(p\beta^i)V(t\bar\beta^{\,i})
+ =\frac1N\sum_{k<N}K(\om^k)V(tp\bar\om^{\,k}).
+\]
+依次取 $p=\bar\om^{\,j}s$，乘以 $a_j$，再对 $j<m$ 求和。左边的 $K$ 合成 $V$，右边出现了 (6)，于是
+\[
+\begin{aligned}
+ \frac{1}{2n}\sum_{i<2n}V(s\beta^i)V(t\bar\beta^{\,i})
+ &=\frac1N\sum_{k<N}K(\om^k)
+       \sum_{j<m}a_j V(\bar\om^{\,j}ts\bar\om^{\,k})\\
+ &\le \frac{mB}N\sum_{k<N}K(\om^k)=\frac B2 .
+\end{aligned}\tag{7}
+\]
+
+\minor{8　只看前半圈}
+记 $v_i=V(s\beta^i)$，$0\le i<n$。要算第 $q$ 条对角线，令 $t=s\beta^q$。当 $i+j=q$ 时就有 $t\bar\beta^{\,i}=s\beta^j$。因此 $D_q(v)$ 中每一项恰好出现在 (7) 左边的和中，而且不同的有序对使用不同的 $i$。其余项非负，舍去它们便有
+\[
+ \boxed{D_q(v)\le nB\quad\text{对所有 }q\text{ 及所有起点 }s.}\tag{8}
+\]
+\lead{现在还缺什么}由 (5)，两半圈加起来恰有 $n/2$ 的灰度，但舍去后半圈会损失一部分。只要有一个起点使损失不超过 $1$，就可以补回这些灰度，再把所有数调到指定的分母。下一步要估计权重 $K$ 把多少灰度送到了后半圈。
+\eop
+\pgtitle{权重　两个求和恒等式}{怎样估计灰度移动的距离}
+\minor{9　一个关于弦长的恒等式}
+把 $z$ 依次取为 $\om^k$，$0\le k<N$。对这些点上的任一函数 $F$，写
+\[
+ \mathcal E F=\sum_{k=0}^{N-1}K(\om^k)F(\om^k).
+\]
+这只是加权平均。记 $w=|z-1|$ 为弦长，$h=n+1$。我们先证明
+\[
+ \boxed{\mathcal E(w^2)=\frac{10}{h^2+1},\qquad
+ \mathcal E(|1+z^h|^2)=2.}\tag{9}
+\]
+第一式中，$w^2|P(z)|^2=|(1-z)P(z)|^2$。令 $b_{-1}=b_n=0$，则
+\[
+ (1-z)P(z)=\sum_{j=0}^{n}(b_j-b_{j-1})z^j
+           =\sum_{j=0}^{n}(n-2j)z^j .
+\]
+利用 (3)，对平方求和后同样只有同下标的项留下。代入有限和
+\[
+ \sum_{j=0}^n(n-2j)^2=\frac{n(n+1)(n+2)}{3},\qquad
+ S=\sum_{j=0}^{n-1}b_j^2=\frac{n(n+1)(n+2)(n^2+2n+2)}{30},
+\]
+前者除以后者便得第一式。这两个有限和可直接用一至四次幂求和公式，或对部分和逐项作差验证。
+
+再把 $z^h|P(z)|^2$ 展开。每项为常数乘 $z^{i+h}\bar z^j$，其中 $i,j\in\{0,\ldots,n-1\}$。因为 $j<h\le i+h\le2n<N$，平均值为零，所以 $\mathcal E(z^h)=0$。展开 $|1+z^h|^2=2+z^h+\bar z^h$，得到第二式。
+
+\minor{10　把两条恒等式合起来}
+令 $d=\min(k,N-k)$ 为沿圆走的最少格数，$\alpha=\pi d/N\in[0,\pi/2]$。于是
+\[
+ w=2\sin\alpha,\qquad |1+z^h|^2=4\cos^2(h\alpha).
+\]
+下一页将用三角函数的基本不等式证明
+\[
+ \frac{24\alpha}{\pi}\le4w+w^2,\qquad
+ 4\cos^2(h\alpha)\le\frac32(hw-3)^2+\frac12 .\tag{10}
+\]
+先看这有什么用。对第二条取加权平均，利用 (9) 和 $h^2\mathcal E(w^2)\le10$，即得
+\[
+ 2\le \frac32\bigl(10-6h\mathcal E(w)+9\bigr)+\frac12,
+ \quad\text{所以}\quad \mathcal E(w)\le\frac3h .
+\]
+因此按第一条，灰度移动的平均格数满足
+\[
+ \boxed{\mathcal E(d)\le\frac N{24}\left(\frac{12}{h}+\frac{10}{h^2}\right)
+            \le\frac N{2n}=r.}\tag{11}
+\]
+末步只需代入 $h=n+1$ 并通分。这个量以细格为单位，恰好不超过一个粗格的宽度。
+\eop
+
+\pgtitle{三角不等式　两条弦}{补上式 (10) 的证明}
+\minor{11　正弦曲线上取三点}
+在 $[0,\pi/2]$ 上，$\sin\alpha$ 的二阶导数非正。图像位于两条弦的上方，弦的端点取在 $0,\pi/6,\pi/2$。纵轴用 $w=2\sin\alpha$，得到
+\[
+ w\ge
+ \begin{cases}
+ 6\alpha/\pi,&0\le\alpha\le\pi/6,\\
+ 3\alpha/\pi+1/2,&\pi/6\le\alpha\le\pi/2 .
+ \end{cases}
+\]
+\begin{center}
+\begin{tikzpicture}[x=6.05cm,y=1.09cm,>=Stealth,font=\small]
+\fill[fog] (0,0)--(.523599,1)--(1.570796,2)--(1.570796,0)--cycle;
+\draw[wire,->] (0,0)--(1.74,0) node[right] {$\alpha$};
+\draw[wire,->] (0,0)--(0,2.4) node[left] {$w$};
+\draw[wire,dashed] (0,1)--(.523599,1)--(.523599,0) (0,2)--(1.570796,2)--(1.570796,0);
+\draw[sea,line width=1.3pt,domain=0:1.570796,samples=75] plot (\x,{2*sin(deg(\x))});
+\draw[accent,line width=.8pt] (0,0)--(.523599,1)--(1.570796,2);
+\foreach \x/\y in {0/0,.523599/1,1.570796/2}{\fill[accent] (\x,\y) circle(1.6pt);}
+\foreach \x/\lab in {0/0,.523599/{\pi/6},1.570796/{\pi/2}}{\node[below] at (\x,0) {$\lab$};}
+\node[left] at (0,1) {$1$};\node[left] at (0,2) {$2$};
+\node[sea] at (.57,1.86) {$2\sin\alpha$};
+\node[accent] at (1.18,.85) {$3\alpha/\pi+1/2$};
+\end{tikzpicture}
+\end{center}
+\figcap{2}{两条弦分别适用于小角和大角。它们在 $\pi/6$ 处相接。}
+在前一段，$24\alpha/\pi\le4w$。在后一段，
+\[
+ 24\alpha/\pi\le 8w-4\le4w+w^2,
+\]
+最后一个不等式就是 $(w-2)^2\ge0$。式 (10) 的第一条得证。
+
+\minor{12　把高次项变成一个平方}
+令 $u=hw$。若 $\alpha\ge\pi/6$，则 $u\ge h\ge5$。此时 $\frac32(u-3)^2+\frac12\ge4$，当然不小于 $4\cos^2(h\alpha)$。
+
+若 $\alpha\le\pi/6$，则由 $\sin\alpha\le\alpha$ 与第一条弦可知
+\[
+ u\le 2h\alpha\le(\pi/3)u .
+\]
+当 $2h\alpha\le\pi$ 时，$\pi-2h\alpha\le3-u+\pi-3$。当 $2h\alpha\ge\pi$ 时，$2h\alpha-\pi\le(\pi/3)(u-3)$。两种情形结合 $3<\pi<3.15$ 得到
+\[
+ |2h\alpha-\pi|\le\tfrac{11}{10}|u-3|+\tfrac15 .
+\]
+又因为 $|\sin x|\le |x|$，所以
+\[
+ |2\cos(h\alpha)|=2|\sin(h\alpha-\pi/2)|\le |2h\alpha-\pi|.
+\]
+最后对 $y=|u-3|$ 使用
+\[
+ \tfrac32 y^2+\tfrac12-\bigl(\tfrac{11}{10}y+\tfrac15\bigr)^2
+ =\frac{(29y-22)^2+850}{2900}\ge0 .
+\]
+这就证明了第二条，也完成了平均移动距离的估计。\done
+\eop
+
+\pgtitle{取整　完成证明}{选起点，补足灰度，回到原问题}
+\minor{13　后半圈损失了多少}
+想象每一个原灰度 $a_i$ 都被分成 $N$ 份。其中比重为 $K(\om^k)$ 的一份向前移动 $k$ 个细格，绕出圆周后回到起点。若 $k\le m$，只有原来前半圈末尾的 $k$ 格会越过中线。若 $k>m$，这等于向后移动 $N-k$ 格，只有开头的 $N-k$ 格可能进入后半圈。每格的灰度至多为 $1$。所以后半圈的灰度至多为
+\[
+ \sum_{k<N}\min(k,N-k)K(\om^k)=\mathcal E(d)\le r .
+\]
+由此，前半圈至少有 $m/2-r$ 的灰度。图 1 中的取样办法有 $r$ 个起点，分别是 $s=1,\om,\ldots,\om^{r-1}$。它们把前半圈的 $m$ 个细格恰好分完，因为每个下标都能唯一写成 $t+ri$，其中 $0\le t<r$，$0\le i<n$。至少有一组不低于平均值。结合 (5)、(8)，这一组满足
+\[
+ 0\le v_i\le1,\qquad \frac n2-1\le\sum_i v_i\le\frac n2,\qquad D_q(v)\le nB .
+\]
+
+\minor{14　为什么每条对角线至多增加两格}
+记欠缺的灰度为 $\ell=n/2-\sum_i v_i\in[0,1]$。以下用 $w$ 表示取整后的向量，要求各项均为 $1/(2n)$ 的整数倍且总和为 $n/2$。
+\begin{itemize}\setlength{\itemsep}{3pt}
+ \item 若 $\ell\le1/2$，把每一项向下取整到最近的格点，记为 $c_i$。各项总共减少不超过 $1/2$。再从 $c$ 开始，每次向尚未满的格中加 $1/(2n)$，直到总和为 $n/2$。增加量合计至多为 $1$。
+ \item 若 $\ell>1/2$，先向上取整，总增加量至多 $1/2$，不会超过目标。再按上面的方法补满。此时从原来的 $v$ 到 $w$ 全程只增加，令 $c=v$，总增加量为 $\ell\le1$。
+\end{itemize}
+两种情形都有 $c_i\le v_i,w_i$。令 $e_i=w_i-c_i$，则 $\sum_i e_i\le1$。由于每个灰度都在 $[0,1]$ 内，
+\[
+ w_iw_j-v_iv_j=(w_i-v_i)w_j+v_i(w_j-v_j)\le e_i+e_j .
+\]
+在 $i+j=q$ 上求和，每个下标作为第一项、第二项分别最多出现一次。因此
+\[
+ D_q(w)\le D_q(v)+2\sum_i e_i\le nB+2.
+\]
+除以 $n$ 并利用最小值的定义即得 $Q(n)\le Q(m)+2/n$。根据第 1 页的归约，定理得证。\done
+
+\minor{复核入口}
+\mininote{在源码包的 \tagcode{Folding} 目录中执行 \tagcode{lake build Sharp} 和 \tagcode{lake env lean AuditSharp.lean}。式 (9) 对应 \tagcode{K\_chord} 和 \tagcode{K\_osc}，式 (11) 对应 \tagcode{K\_displacement}，式 (2) 对应 \tagcode{compare\_grids}，式 (1) 对应 \tagcode{Sharp.certified}，区间交的结论对应 \tagcode{Sharp.unique\_value}。问题来源见 Martin 与 O'Bryant 的\href{https://arxiv.org/pdf/math/0410004\#page=33}{原文 §4.1}。主文附录 B 独立给出了这里用到的初步极限。}
+\eop
+\end{document}
